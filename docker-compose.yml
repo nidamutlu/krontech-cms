@@ -56,8 +56,18 @@ services:
       EDITOR_EMAIL: ${EDITOR_EMAIL:-editor@krontech.local}
       EDITOR_PASSWORD: ${EDITOR_PASSWORD:-Editor123!}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      UPLOAD_DIR: /app/uploads
+      UPLOAD_PUBLIC_URL: ${UPLOAD_PUBLIC_URL:-http://localhost:4000/uploads}
+      FORM_WEBHOOK_URL: ${FORM_WEBHOOK_URL:-}
     ports:
       - "4000:4000"
+    volumes:
+      - kron_media:/app/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
     depends_on:
       postgres:
         condition: service_healthy
@@ -81,8 +91,10 @@ services:
     ports:
       - "3000:3000"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
 
 volumes:
   kron_pgdata:
   kron_redisdata:
+  kron_media:
