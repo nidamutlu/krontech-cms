@@ -89,10 +89,10 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
                 <Layers className="size-3 text-brand-400" />
                 <span>{locale === 'en' ? 'Product portfolio' : 'Ürün portföyü'}</span>
               </div>
-              <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-white md:text-5xl">
+              <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-[var(--text-strong)] md:text-5xl">
                 <span className="gradient-text">{tr.sections.productsTitle}</span>
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-ink-300 md:text-lg">
+              <p className="mt-5 text-base leading-relaxed text-[var(--text-muted)] md:text-lg">
                 {tr.sections.productsSubtitle}
               </p>
             </div>
@@ -122,10 +122,10 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
                   <Zap className="size-3 text-brand-400" />
                   <span>{locale === 'en' ? 'Why Kron' : 'Neden Kron'}</span>
                 </div>
-                <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-white md:text-5xl">
+                <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-[var(--text-strong)] md:text-5xl">
                   <span className="gradient-text">{tr.sections.whyTitle}</span>
                 </h2>
-                <p className="mt-6 text-base leading-relaxed text-ink-300 md:text-lg">
+                <p className="mt-6 text-base leading-relaxed text-[var(--text-muted)] md:text-lg">
                   {tr.sections.whyBody}
                 </p>
 
@@ -135,7 +135,7 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
                     locale === 'en' ? 'Telco AAA serving subscribers at carrier scale' : 'Operatör ölçeğinde aboneye hizmet veren telekom AAA',
                     locale === 'en' ? 'KuppingerCole Overall Leader in PAM' : 'PAM\'de KuppingerCole Genel Lider',
                   ].map((point) => (
-                      <li key={point} className="flex items-start gap-3 text-sm text-ink-200">
+                      <li key={point} className="flex items-start gap-3 text-sm text-[var(--text-body)]">
                         <span className="mt-1.5 inline-block size-1.5 flex-shrink-0 rounded-full bg-brand-400 ring-2 ring-brand-400/20" />
                         <span>{point}</span>
                       </li>
@@ -149,30 +149,19 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
                 </div>
               </div>
 
-              {/* Visual: "console" panel */}
-              <div className="relative h-[460px] overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-brand-950 via-ink-900 to-ink-950 corner-brackets">
-                <div className="absolute inset-0 bg-grid-sm opacity-30" />
-                <div className="absolute right-0 top-0 size-80 -translate-y-1/3 translate-x-1/3 rounded-full bg-brand-500/25 blur-3xl" />
-                <div className="absolute bottom-0 left-0 size-80 translate-y-1/3 -translate-x-1/3 rounded-full bg-electric-600/20 blur-3xl" />
-
-                {/* Top bar */}
-                <div className="absolute inset-x-0 top-0 flex items-center justify-between border-b border-white/[0.06] bg-white/[0.02] px-5 py-3">
-                  <div className="flex items-center gap-2">
-                    <span className="size-2 rounded-full bg-ink-600" />
-                    <span className="size-2 rounded-full bg-ink-600" />
-                    <span className="size-2 rounded-full bg-brand-400/80" />
-                  </div>
-                  <div className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-400">
-                    kron / overview
+              {/* Visual: corporate highlight card */}
+              <div className="relative flex h-[460px] flex-col overflow-hidden rounded-3xl border border-[var(--border-soft)] bg-[var(--surface-card)] shadow-[0_1px_2px_rgba(20,42,77,0.04),0_20px_50px_-30px_rgba(20,42,77,0.25)]">
+                <div className="border-b border-[var(--border-soft)] bg-[var(--surface-raised)] px-6 py-4">
+                  <div className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                    {locale === 'en' ? 'Kron at a glance' : 'Bakışta Kron'}
                   </div>
                 </div>
 
-                <div className="relative flex h-full flex-col items-center justify-center p-10 text-center">
-                  <div className="relative">
-                    <div className="absolute inset-0 -m-8 rounded-full bg-brand-400/20 blur-2xl" />
-                    <div className="relative font-display text-7xl font-bold gradient-text md:text-8xl">18</div>
+                <div className="flex flex-1 flex-col items-center justify-center p-10 text-center">
+                  <div className="font-display text-7xl font-bold text-brand-700 md:text-8xl">
+                    18
                   </div>
-                  <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-ink-300">
+                  <div className="mt-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--text-muted)]">
                     {locale === 'en' ? 'Years of innovation' : 'Yıllık inovasyon'}
                   </div>
 
@@ -182,15 +171,17 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
                       { v: 'AAA', l: 'Telco' },
                       { v: 'DDM', l: 'Data' },
                     ].map((x) => (
-                        <div
-                            key={x.v}
-                            className="group relative overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.03] p-3.5 transition-all hover:border-brand-400/40 hover:bg-brand-400/[0.06]"
-                        >
-                          <div className="font-display text-base font-bold text-white">{x.v}</div>
-                          <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-ink-400">
-                            {x.l}
-                          </div>
+                      <div
+                        key={x.v}
+                        className="rounded-xl border border-[var(--border-soft)] bg-[var(--surface-raised)] p-3.5 transition-colors hover:border-brand-500/40 hover:bg-brand-500/[0.04]"
+                      >
+                        <div className="font-display text-base font-bold text-[var(--text-strong)]">
+                          {x.v}
                         </div>
+                        <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-muted)]">
+                          {x.l}
+                        </div>
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -208,10 +199,10 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
                   <BookOpen className="size-3 text-brand-400" />
                   <span>{locale === 'en' ? 'Insights' : 'İçgörüler'}</span>
                 </div>
-                <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-white md:text-4xl">
+                <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-[var(--text-strong)] md:text-4xl">
                   <span className="gradient-text">{tr.sections.blogTitle}</span>
                 </h2>
-                <p className="mt-3 text-ink-300">{tr.sections.blogSubtitle}</p>
+                <p className="mt-3 text-[var(--text-muted)]">{tr.sections.blogSubtitle}</p>
               </div>
               <Button href={`/${locale}/blog`} variant="ghost" icon>
                 {tr.sections.viewAll}

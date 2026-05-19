@@ -19,17 +19,17 @@ export function StatsSection({ locale }: { locale: Locale }) {
             <TrendingUp className="size-3 text-brand-400" />
             <span>{locale === 'en' ? 'By the numbers' : 'Rakamlarla'}</span>
           </div>
-          <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-white md:text-4xl">
+          <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-[var(--text-strong)] md:text-4xl">
             <span className="gradient-text">{tr.sections.statsTitle}</span>
           </h2>
-          <p className="mt-4 text-ink-300">
+          <p className="mt-4 text-[var(--text-muted)]">
             {locale === 'en'
               ? '18 years of engineering, hundreds of mission-critical deployments — measured in trust.'
               : '18 yıllık mühendislik, yüzlerce kritik öneme sahip kurulum — güvenle ölçülen.'}
           </p>
         </div>
 
-        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-card)] sm:grid-cols-2 lg:grid-cols-4">
           {tr.stats.map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -37,7 +37,7 @@ export function StatsSection({ locale }: { locale: Locale }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.55, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative overflow-hidden bg-ink-950 p-8 text-center transition-all duration-500 hover:bg-brand-400/[0.04]"
+              className="group relative overflow-hidden bg-[var(--surface-page)] p-8 text-center transition-all duration-500 hover:bg-brand-400/[0.04]"
             >
               {/* Top hairline glow on hover */}
               <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/70 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -46,7 +46,7 @@ export function StatsSection({ locale }: { locale: Locale }) {
                 {stat.value}
               </div>
               {/* Label */}
-              <div className="mt-3 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-ink-300">
+              <div className="mt-3 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--text-muted)]">
                 {stat.label}
               </div>
               {/* Index */}

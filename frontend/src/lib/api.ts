@@ -1,4 +1,12 @@
-import type { Page, Post, Product, FormSubmission } from './types';
+import type {
+  Page,
+  Post,
+  Product,
+  FormSubmission,
+  Redirect,
+  AuditLog,
+  PageVersion,
+} from './types';
 
 const PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
 const INTERNAL_API_URL = process.env.INTERNAL_API_URL ?? PUBLIC_API_URL;
@@ -55,11 +63,15 @@ async function apiSend<T>(
 export const api = {
   // Public reads
   getProducts: () => apiFetch<Product[]>('/products', { next: { revalidate: 60 } }),
-  getProductBySlug: (slug: string) =>
-      apiFetch<Product>(`/products/${slug}`, { next: { revalidate: 60 } }),
+  getProductBySlug: (slug: string, preview = false) =>
+      apiFetch<Product>(`/products/${slug}${preview ? '?preview=true' : ''}`, {
+        next: { revalidate: preview ? 0 : 60 },
+      }),
   getPosts: () => apiFetch<Post[]>('/posts', { next: { revalidate: 60 } }),
-  getPostBySlug: (slug: string) =>
-      apiFetch<Post>(`/posts/${slug}`, { next: { revalidate: 60 } }),
+  getPostBySlug: (slug: string, preview = false) =>
+      apiFetch<Post>(`/posts/${slug}${preview ? '?preview=true' : ''}`, {
+        next: { revalidate: preview ? 0 : 60 },
+      }),
   getPageBySlug: (slug: string, preview = false) =>
       apiFetch<Page>(`/pages/${slug}${preview ? '?preview=true' : ''}`, {
         next: { revalidate: preview ? 0 : 60 },
@@ -109,6 +121,34 @@ export const api = {
       apiSend<FormSubmission>(`/forms/submissions/${id}`, 'PATCH', { status }, token),
   adminDeleteSubmission: (token: string, id: string) =>
       apiSend<{ ok: true; id: string }>(`/forms/submissions/${id}`, 'DELETE', undefined, token),
+
+  // Redirects (URL migration / SEO preservation)
+  adminListRedirects: (token: string) =>
+      apiFetch<Redirect[]>('/redirects', { token, cache: 'no-store' }),
+  adminCreateRedirect: (
+      token: string,
+      data: { fromPath: string; toPath: string; statusCode?: 301 | 302 },
+  ) => apiSend<Redirect>('/redirects', 'POST', data, token),
+  adminDeleteRedirect: (token: string, id: string) =>
+      apiSend<{ ok: true }>(`/redirects/${id}`, 'DELETE', undefined, token),
+
+  // Audit log
+  adminListAudit: (token: string) =>
+      apiFetch<AuditLog[]>('/audit/logs', { token, cache: 'no-store' }),
+
+  // Page version history
+  adminListPageVersions: (token: string, pageId: string) =>
+      apiFetch<PageVersion[]>(`/pages/${pageId}/versions`, {
+        token,
+        cache: 'no-store',
+      }),
+  adminRestorePageVersion: (token: string, pageId: string, versionId: string) =>
+      apiSend<Page>(
+          `/pages/${pageId}/versions/${versionId}/restore`,
+          'POST',
+          undefined,
+          token,
+      ),
 };
 
 export { PUBLIC_API_URL };

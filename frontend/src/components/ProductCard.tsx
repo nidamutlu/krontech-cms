@@ -38,7 +38,7 @@ export function ProductCard({ product, locale, index = 0 }: ProductCardProps) {
     >
       <Link
         href={`/${locale}/products/${product.slug}`}
-        className="group relative block h-full overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand-400/30 hover:from-brand-400/[0.06] hover:to-white/[0.02] hover:shadow-card corner-brackets hairline-top"
+        className="group relative block h-full overflow-hidden rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-card)] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand-500/40 hover:bg-brand-500/[0.04] hover:shadow-[0_18px_44px_-26px_rgba(20,42,77,0.22)] corner-brackets hairline-top"
       >
         {/* Corner glow on hover */}
         <div className="pointer-events-none absolute -right-16 -top-16 size-44 rounded-full bg-brand-400/0 blur-3xl transition-all duration-700 group-hover:bg-brand-400/20" />
@@ -50,10 +50,10 @@ export function ProductCard({ product, locale, index = 0 }: ProductCardProps) {
               {icon}
             </div>
             <div className="flex flex-col items-end gap-2">
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-500 transition-colors group-hover:text-brand-300">
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[var(--text-muted)] transition-colors group-hover:text-brand-300">
                 {productCode}-{String(index + 1).padStart(2, '0')}
               </span>
-              <ArrowUpRight className="size-5 text-ink-500 transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-300" />
+              <ArrowUpRight className="size-5 text-[var(--text-muted)] transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-300" />
             </div>
           </div>
 
@@ -66,20 +66,20 @@ export function ProductCard({ product, locale, index = 0 }: ProductCardProps) {
           )}
 
           {/* Name */}
-          <h3 className="font-display text-xl font-semibold text-white tracking-tight transition-colors group-hover:text-white">
+          <h3 className="font-display text-xl font-semibold text-[var(--text-strong)] tracking-tight transition-colors group-hover:text-[var(--text-strong)]">
             {content.name}
           </h3>
 
           {/* Description */}
-          <p className="mt-3 text-sm leading-relaxed text-ink-300">
+          <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
             {content.shortDescription}
           </p>
 
           {/* Features */}
           {content.features?.length > 0 && (
-            <ul className="mt-6 space-y-2.5 border-t border-white/[0.05] pt-5">
+            <ul className="mt-6 space-y-2.5 border-t border-[var(--border-soft)] pt-5">
               {content.features.slice(0, 4).map((feat) => (
-                <li key={feat} className="flex items-start gap-2.5 text-sm text-ink-300">
+                <li key={feat} className="flex items-start gap-2.5 text-sm text-[var(--text-muted)]">
                   <span className="mt-1.5 inline-block size-1 flex-shrink-0 rounded-full bg-brand-400 ring-2 ring-brand-400/20" />
                   <span>{feat}</span>
                 </li>

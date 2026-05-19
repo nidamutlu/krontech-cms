@@ -39,14 +39,14 @@ export function Footer({ locale }: FooterProps) {
   ];
 
   return (
-    <footer className="relative mt-32 border-t border-white/[0.06] bg-ink-950">
+    <footer className="relative mt-32 border-t border-[var(--border-soft)] bg-[var(--surface-page)]">
       {/* Top hairline */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/40 to-transparent" />
 
       {/* Compliance marquee */}
-      <div className="border-b border-white/[0.05] bg-white/[0.015]">
+      <div className="border-b border-[var(--border-soft)] bg-white/[0.015]">
         <div className="container-wide flex items-center gap-6 overflow-hidden py-5">
-          <div className="hidden flex-shrink-0 items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-400 md:flex">
+          <div className="hidden flex-shrink-0 items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.2em] text-[var(--text-muted)] md:flex">
             <ShieldCheck className="size-3.5 text-brand-400" />
             {locale === 'en' ? 'Certifications' : 'Sertifikalar'}
           </div>
@@ -55,7 +55,7 @@ export function Footer({ locale }: FooterProps) {
               {[...compliance, ...compliance, ...compliance].map((c, i) => (
                 <span
                   key={`${c}-${i}`}
-                  className="font-mono text-xs uppercase tracking-[0.18em] text-ink-400"
+                  className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]"
                 >
                   {c}
                   <span className="ml-14 inline-block size-1 rounded-full bg-ink-700 align-middle" />
@@ -73,7 +73,7 @@ export function Footer({ locale }: FooterProps) {
             <Link href={`/${locale}`} className="inline-flex items-center">
               <KronLogo size="md" />
             </Link>
-            <p className="mt-6 max-w-md text-sm leading-relaxed text-ink-300">
+            <p className="mt-6 max-w-md text-sm leading-relaxed text-[var(--text-muted)]">
               {locale === 'en'
                 ? 'Cutting-edge cybersecurity and telecom software, trusted in 35+ countries across mission-critical infrastructure.'
                 : '35+ ülkede kritik altyapılarda güvenilen, en ileri siber güvenlik ve telekom yazılımları.'}
@@ -83,12 +83,12 @@ export function Footer({ locale }: FooterProps) {
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
               <a
                 href="mailto:info@krontech.com"
-                className="group inline-flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3.5 py-2.5 text-sm text-ink-200 transition-all hover:border-brand-400/30 hover:bg-brand-400/[0.04] hover:text-white"
+                className="group inline-flex items-center gap-2.5 rounded-xl border border-[var(--border-soft)] bg-[var(--surface-card)] px-3.5 py-2.5 text-sm text-[var(--text-body)] transition-all hover:border-brand-400/30 hover:bg-brand-400/[0.04] hover:text-[var(--text-strong)]"
               >
                 <Mail className="size-4 text-brand-300 transition-transform group-hover:scale-110" />
                 info@krontech.com
               </a>
-              <div className="inline-flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3.5 py-2.5 text-sm text-ink-200">
+              <div className="inline-flex items-center gap-2.5 rounded-xl border border-[var(--border-soft)] bg-[var(--surface-card)] px-3.5 py-2.5 text-sm text-[var(--text-body)]">
                 <MapPin className="size-4 text-brand-300" />
                 Istanbul, Türkiye
               </div>
@@ -108,7 +108,7 @@ export function Footer({ locale }: FooterProps) {
                   target="_blank"
                   rel="noopener"
                   aria-label={label}
-                  className="group inline-flex size-10 items-center justify-center rounded-lg border border-white/[0.07] bg-white/[0.02] text-ink-300 transition-all hover:-translate-y-0.5 hover:border-brand-400/40 hover:bg-brand-400/[0.06] hover:text-white"
+                  className="group inline-flex size-10 items-center justify-center rounded-lg border border-[var(--border-soft)] bg-[var(--surface-card)] text-[var(--text-muted)] transition-all hover:-translate-y-0.5 hover:border-brand-400/40 hover:bg-brand-400/[0.06] hover:text-[var(--text-strong)]"
                 >
                   <Icon className="size-4 transition-transform group-hover:scale-110" />
                 </a>
@@ -125,7 +125,7 @@ export function Footer({ locale }: FooterProps) {
         </div>
 
         {/* Bottom strip */}
-        <div className="mt-16 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/[0.05] pt-6 text-xs text-ink-400 md:flex-row md:items-center">
+        <div className="mt-16 flex flex-col-reverse items-start justify-between gap-4 border-t border-[var(--border-soft)] pt-6 text-xs text-[var(--text-muted)] md:flex-row md:items-center">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 font-mono uppercase tracking-[0.18em]">
               <span className="size-1.5 rounded-full bg-signal-400" />
@@ -135,10 +135,10 @@ export function Footer({ locale }: FooterProps) {
             <p>{tr.footer.copyright}</p>
           </div>
           <div className="flex gap-5">
-            <Link href={`/${locale}/pages/privacy-policy`} className="hover:text-white transition-colors">
+            <Link href={`/${locale}/pages/privacy-policy`} className="hover:text-[var(--text-strong)] transition-colors">
               {locale === 'en' ? 'Privacy' : 'Gizlilik'}
             </Link>
-            <Link href={`/${locale}/pages/cookie-policy`} className="hover:text-white transition-colors">
+            <Link href={`/${locale}/pages/cookie-policy`} className="hover:text-[var(--text-strong)] transition-colors">
               {locale === 'en' ? 'Cookies' : 'Çerezler'}
             </Link>
           </div>
@@ -159,7 +159,7 @@ function FooterCol({ title, links }: { title: string; links: { href: string; lab
           <li key={l.href}>
             <Link
               href={l.href}
-              className="group inline-flex items-center gap-1 text-ink-200 transition-all hover:gap-2 hover:text-white"
+              className="group inline-flex items-center gap-1 text-[var(--text-body)] transition-all hover:gap-2 hover:text-[var(--text-strong)]"
             >
               <span className="inline-block size-1 rounded-full bg-brand-400/0 transition-colors group-hover:bg-brand-400" />
               {l.label}

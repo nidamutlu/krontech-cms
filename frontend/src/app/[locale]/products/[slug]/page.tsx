@@ -45,10 +45,17 @@ export async function generateMetadata({
 
 export default async function ProductDetailPage({
                                                   params,
-                                                }: { params: { locale: Locale; slug: string } }) {
+                                                  searchParams,
+                                                }: {
+  params: { locale: Locale; slug: string };
+  searchParams: { preview?: string };
+}) {
   let product;
   try {
-    product = await api.getProductBySlug(params.slug);
+    product = await api.getProductBySlug(
+      params.slug,
+      searchParams.preview === 'true',
+    );
   } catch {
     notFound();
   }
@@ -91,7 +98,7 @@ export default async function ProductDetailPage({
             {content.tagline && (
                 <p className="mt-6 text-lg text-brand-200 text-balance md:text-xl">{content.tagline}</p>
             )}
-            <p className="mx-auto mt-5 max-w-2xl text-base text-ink-300 text-balance md:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base text-[var(--text-muted)] text-balance md:text-lg">
               {content.shortDescription}
             </p>
 
@@ -111,12 +118,12 @@ export default async function ProductDetailPage({
                 <CheckCircle2 className="size-3 text-brand-400" />
                 <span>{locale === 'en' ? 'Capabilities' : 'Yetenekler'}</span>
               </div>
-              <h2 className="mt-6 font-display text-3xl font-bold text-white md:text-4xl">
+              <h2 className="mt-6 font-display text-3xl font-bold text-[var(--text-strong)] md:text-4xl">
                 <span className="gradient-text">
                   {locale === 'en' ? 'Key capabilities' : 'Temel yetenekler'}
                 </span>
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-ink-300">
+              <p className="mx-auto mt-4 max-w-xl text-[var(--text-muted)]">
                 {locale === 'en'
                     ? 'Everything you need to run a zero-trust privileged access program at scale.'
                     : 'Sıfır güven ayrıcalıklı erişim programını ölçekte yürütmek için ihtiyacınız olan her şey.'}
@@ -127,16 +134,16 @@ export default async function ProductDetailPage({
               {content.features.map((feat, i) => (
                   <div
                       key={i}
-                      className="group relative flex items-start gap-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-6 transition-all duration-500 hover:-translate-y-0.5 hover:border-brand-400/30 hover:from-brand-400/[0.06] hairline-top"
+                      className="group relative flex items-start gap-4 overflow-hidden rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-card)] p-6 transition-all duration-500 hover:-translate-y-0.5 hover:border-brand-500/40 hover:bg-brand-500/[0.04] hairline-top"
                   >
                     <div className="mt-0.5 inline-flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-brand-400/[0.08] text-brand-300 ring-1 ring-inset ring-brand-400/25 transition-all duration-500 group-hover:bg-brand-400/[0.16] group-hover:scale-110">
                       <CheckCircle2 className="size-5" />
                     </div>
                     <div className="flex-1">
-                      <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-500">
+                      <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
                         {String(i + 1).padStart(2, '0')}
                       </span>
-                      <p className="mt-1 text-base leading-relaxed text-ink-100">{feat}</p>
+                      <p className="mt-1 text-base leading-relaxed text-[var(--text-strong)]">{feat}</p>
                     </div>
                   </div>
               ))}

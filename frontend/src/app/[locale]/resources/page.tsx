@@ -86,7 +86,7 @@ export default function ResourcesPage({ params }: { params: { locale: Locale } }
               {locale === 'en' ? 'Cybersecurity Resources' : 'Siber Güvenlik Kaynakları'}
             </span>
           </h1>
-          <p className="mt-6 text-base text-ink-300 md:text-lg">
+          <p className="mt-6 text-base text-[var(--text-muted)] md:text-lg">
             {locale === 'en'
               ? 'Explore our library of case studies, datasheets, and blogs.'
               : 'Vaka çalışmaları, veri sayfaları ve blog kütüphanemizi keşfedin.'}
@@ -101,7 +101,7 @@ export default function ResourcesPage({ params }: { params: { locale: Locale } }
               <Link
                 key={s.title}
                 href={s.href}
-                className="group relative flex items-start gap-5 overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-brand-400/30 hover:from-brand-400/[0.06] corner-brackets hairline-top"
+                className="group relative flex items-start gap-5 overflow-hidden rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-card)] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-brand-500/40 hover:bg-brand-500/[0.04] corner-brackets hairline-top"
               >
                 <div className="pointer-events-none absolute -right-16 -top-16 size-40 rounded-full bg-brand-400/0 blur-3xl transition-all duration-700 group-hover:bg-brand-400/20" />
 
@@ -109,16 +109,16 @@ export default function ResourcesPage({ params }: { params: { locale: Locale } }
                   {s.icon}
                 </div>
                 <div className="relative flex-1">
-                  <div className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-500 transition-colors group-hover:text-brand-300">
+                  <div className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[var(--text-muted)] transition-colors group-hover:text-brand-300">
                     {s.code}
                   </div>
                   <div className="mt-1 flex items-center gap-2">
-                    <h3 className="font-display text-xl font-semibold text-white tracking-tight">
+                    <h3 className="font-display text-xl font-semibold text-[var(--text-strong)] tracking-tight">
                       {s.title}
                     </h3>
-                    <ArrowUpRight className="size-4 text-ink-500 transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-300" />
+                    <ArrowUpRight className="size-4 text-[var(--text-muted)] transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-300" />
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-300">{s.desc}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">{s.desc}</p>
                 </div>
               </Link>
             ))}

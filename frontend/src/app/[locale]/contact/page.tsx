@@ -41,7 +41,7 @@ export default function ContactPage({ params }: { params: { locale: Locale } }) 
             <h1 className="mt-7 font-display text-4xl font-bold tracking-tight md:text-5xl">
               <span className="gradient-text-electric">{tr.form.title}</span>
             </h1>
-            <p className="mt-5 text-base text-ink-300 md:text-lg">{tr.form.subtitle}</p>
+            <p className="mt-5 text-base text-[var(--text-muted)] md:text-lg">{tr.form.subtitle}</p>
 
             <div className="mt-10 space-y-4">
               <ContactItem icon={<Mail className="size-5" />} label="Email" value="info@krontech.com" />
@@ -53,7 +53,7 @@ export default function ContactPage({ params }: { params: { locale: Locale } }) 
               />
             </div>
 
-            <div className="mt-10 relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 corner-brackets">
+            <div className="mt-10 relative overflow-hidden rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-card)] p-6 corner-brackets">
               <div className="font-mono text-[10.5px] font-medium uppercase tracking-[0.2em] text-brand-300">
                 {locale === 'en' ? 'Trusted Globally' : 'Küresel Olarak Güvenilen'}
               </div>
@@ -65,7 +65,7 @@ export default function ContactPage({ params }: { params: { locale: Locale } }) 
                 ].map((s) => (
                   <div key={s.l}>
                     <div className="font-display text-2xl font-bold gradient-text">{s.v}</div>
-                    <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-400">
+                    <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
                       {s.l}
                     </div>
                   </div>
@@ -76,15 +76,15 @@ export default function ContactPage({ params }: { params: { locale: Locale } }) 
 
           {/* Right: form */}
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-8 md:p-10">
+            <div className="relative overflow-hidden rounded-3xl border border-[var(--border-soft)] bg-[var(--surface-card)] p-8 md:p-10">
               {/* Console-style header */}
-              <div className="-mx-8 -mt-8 mb-8 flex items-center justify-between border-b border-white/[0.06] bg-white/[0.02] px-5 py-3 md:-mx-10 md:-mt-10 md:px-6">
+              <div className="-mx-8 -mt-8 mb-8 flex items-center justify-between border-b border-[var(--border-soft)] bg-[var(--surface-card)] px-5 py-3 md:-mx-10 md:-mt-10 md:px-6">
                 <div className="flex items-center gap-2">
                   <span className="size-2 rounded-full bg-ink-600" />
                   <span className="size-2 rounded-full bg-ink-600" />
                   <span className="size-2 rounded-full bg-brand-400/80" />
                 </div>
-                <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-400">
+                <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
                   <span className="size-1.5 animate-pulse rounded-full bg-signal-400" />
                   <span>request.form / secure</span>
                 </div>
@@ -100,15 +100,15 @@ export default function ContactPage({ params }: { params: { locale: Locale } }) 
 
 function ContactItem({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className="group flex items-start gap-4 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 transition-all hover:border-brand-400/25 hover:bg-brand-400/[0.04]">
+    <div className="group flex items-start gap-4 rounded-xl border border-[var(--border-soft)] bg-[var(--surface-card)] p-4 transition-all hover:border-brand-400/25 hover:bg-brand-400/[0.04]">
       <div className="inline-flex size-10 items-center justify-center rounded-lg bg-brand-400/[0.08] text-brand-300 ring-1 ring-inset ring-brand-400/25 transition-all group-hover:scale-110">
         {icon}
       </div>
       <div>
-        <div className="font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-ink-400">
+        <div className="font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-[var(--text-muted)]">
           {label}
         </div>
-        <div className="mt-1 text-base text-white">{value}</div>
+        <div className="mt-1 text-base text-[var(--text-strong)]">{value}</div>
       </div>
     </div>
   );

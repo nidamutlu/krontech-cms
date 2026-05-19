@@ -9,6 +9,8 @@ import {
   FileText,
   Layers,
   Inbox,
+  Repeat,
+  ScrollText,
   LogOut,
   ExternalLink,
 } from 'lucide-react';
@@ -57,6 +59,8 @@ export function AdminShell({ children, title }: { children: ReactNode; title: st
     { href: '/admin/posts', label: 'Blog Posts', icon: <FileText className="size-4" /> },
     { href: '/admin/pages', label: 'Pages', icon: <Layers className="size-4" /> },
     { href: '/admin/forms', label: 'Form Submissions', icon: <Inbox className="size-4" /> },
+    { href: '/admin/redirects', label: 'Redirects', icon: <Repeat className="size-4" /> },
+    { href: '/admin/audit', label: 'Audit Log', icon: <ScrollText className="size-4" /> },
   ];
 
   const initials =

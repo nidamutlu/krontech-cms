@@ -66,10 +66,10 @@ export function ContactForm({ locale, formType = 'contact' }: ContactFormProps) 
           <div className="mx-auto mb-5 inline-flex size-16 items-center justify-center rounded-full bg-signal-500/20 text-signal-400 ring-1 ring-signal-500/40">
             <CheckCircle2 className="size-8" />
           </div>
-          <h3 className="font-display text-2xl font-semibold text-white">
+          <h3 className="font-display text-2xl font-semibold text-[var(--text-strong)]">
             {locale === 'en' ? 'Message received' : 'Mesajınız alındı'}
           </h3>
-          <p className="mt-3 text-ink-300">{tr.form.success}</p>
+          <p className="mt-3 text-[var(--text-muted)]">{tr.form.success}</p>
         </motion.div>
     );
   }
@@ -87,34 +87,34 @@ export function ContactForm({ locale, formType = 'contact' }: ContactFormProps) 
         </div>
 
         <div>
-          <label htmlFor="message" className="mb-2 block font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-ink-300">
+          <label htmlFor="message" className="mb-2 block font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-[var(--text-muted)]">
             {tr.form.message}
           </label>
           <textarea
               id="message"
               name="message"
               rows={4}
-              className="w-full rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 text-sm text-white placeholder:text-ink-500 transition-all focus:border-brand-400 focus:bg-white/[0.04] focus:outline-none focus:ring-2 focus:ring-brand-400/20"
+              className="w-full rounded-xl border border-[var(--border-soft)] bg-[var(--surface-card)] px-4 py-3 text-sm text-[var(--text-strong)] placeholder:text-[var(--text-muted)] transition-all focus:border-brand-400 focus:bg-[var(--surface-raised)] focus:outline-none focus:ring-2 focus:ring-brand-400/20"
           />
         </div>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 text-sm transition-all hover:border-white/[0.12] hover:bg-white/[0.04]">
+        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--border-soft)] bg-[var(--surface-card)] p-4 text-sm transition-all hover:border-white/[0.12] hover:bg-[var(--surface-raised)]">
           <input
               type="checkbox"
               name="kvkkConsent"
               className="mt-0.5 size-4 cursor-pointer accent-brand-400"
               required
           />
-          <span className="text-ink-200">{tr.form.kvkkLabel}</span>
+          <span className="text-[var(--text-body)]">{tr.form.kvkkLabel}</span>
         </label>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 text-sm transition-all hover:border-white/[0.12] hover:bg-white/[0.04]">
+        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--border-soft)] bg-[var(--surface-card)] p-4 text-sm transition-all hover:border-white/[0.12] hover:bg-[var(--surface-raised)]">
           <input
               type="checkbox"
               name="marketingConsent"
               className="mt-0.5 size-4 cursor-pointer accent-brand-400"
           />
-          <span className="text-ink-200">{tr.form.marketingLabel}</span>
+          <span className="text-[var(--text-body)]">{tr.form.marketingLabel}</span>
         </label>
 
         {status === 'error' && (
@@ -143,7 +143,7 @@ function Field({
                }: { label: string; name: string; type?: string; required?: boolean }) {
   return (
       <div>
-        <label htmlFor={name} className="mb-2 block font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-ink-300">
+        <label htmlFor={name} className="mb-2 block font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-[var(--text-muted)]">
           {label} {required && <span className="text-brand-300">*</span>}
         </label>
         <input
@@ -151,7 +151,7 @@ function Field({
             name={name}
             type={type}
             required={required}
-            className="h-11 w-full rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 text-sm text-white placeholder:text-ink-500 transition-all focus:border-brand-400 focus:bg-white/[0.04] focus:outline-none focus:ring-2 focus:ring-brand-400/20"
+            className="h-11 w-full rounded-xl border border-[var(--border-soft)] bg-[var(--surface-card)] px-4 text-sm text-[var(--text-strong)] placeholder:text-[var(--text-muted)] transition-all focus:border-brand-400 focus:bg-[var(--surface-raised)] focus:outline-none focus:ring-2 focus:ring-brand-400/20"
         />
       </div>
   );

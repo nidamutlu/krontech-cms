@@ -67,7 +67,7 @@ export function Header({ locale }: HeaderProps) {
       className={clsx(
         'sticky top-0 z-50 transition-all duration-300',
         scrolled
-          ? 'border-b border-white/[0.06] bg-ink-950/85 backdrop-blur-xl supports-[backdrop-filter]:bg-ink-950/70'
+          ? 'border-b border-[var(--border-soft)] bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70'
           : 'bg-transparent',
       )}
     >
@@ -96,7 +96,7 @@ export function Header({ locale }: HeaderProps) {
                 href={link.href}
                 className={clsx(
                   'group relative px-4 py-2 text-sm font-medium transition-colors',
-                  active ? 'text-white' : 'text-ink-200 hover:text-white',
+                  active ? 'text-[var(--text-strong)]' : 'text-[var(--text-body)] hover:text-[var(--text-strong)]',
                 )}
               >
                 {link.label}
@@ -115,7 +115,7 @@ export function Header({ locale }: HeaderProps) {
         <div className="hidden items-center gap-3 md:flex">
           <Link
             href={switchLocaleHref}
-            className="group inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-ink-200 transition-all hover:border-brand-400/40 hover:bg-brand-400/[0.06] hover:text-white"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-[var(--border-soft)] bg-[var(--surface-card)] px-3 py-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-[var(--text-body)] transition-all hover:border-brand-400/40 hover:bg-brand-400/[0.06] hover:text-[var(--text-strong)]"
             aria-label={`Switch to ${otherLocale}`}
           >
             <Globe className="size-3.5 transition-transform group-hover:rotate-12" />
@@ -128,7 +128,7 @@ export function Header({ locale }: HeaderProps) {
 
         {/* Mobile toggle */}
         <button
-          className="-mr-2 inline-flex size-10 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/[0.04] md:hidden"
+          className="-mr-2 inline-flex size-10 items-center justify-center rounded-lg text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-raised)] md:hidden"
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle menu"
           aria-expanded={open}
@@ -146,7 +146,7 @@ export function Header({ locale }: HeaderProps) {
         aria-hidden
       >
         <div
-          className="h-full bg-gradient-to-r from-brand-400 via-electric-400 to-brand-400 transition-[width] duration-150"
+          className="h-full bg-brand-600 transition-[width] duration-150"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -155,7 +155,7 @@ export function Header({ locale }: HeaderProps) {
       <div
         className={clsx(
           'md:hidden',
-          'overflow-hidden border-t border-white/[0.06] bg-ink-950/95 backdrop-blur-xl transition-[max-height,opacity] duration-300',
+          'overflow-hidden border-t border-[var(--border-soft)] bg-white/95 backdrop-blur-xl transition-[max-height,opacity] duration-300',
           open ? 'max-h-[80vh] opacity-100' : 'max-h-0 opacity-0',
         )}
       >
@@ -165,18 +165,18 @@ export function Header({ locale }: HeaderProps) {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="group flex items-center justify-between rounded-xl border border-transparent px-4 py-3.5 text-sm font-medium text-ink-200 transition-all hover:border-white/[0.06] hover:bg-white/[0.03] hover:text-white"
+              className="group flex items-center justify-between rounded-xl border border-transparent px-4 py-3.5 text-sm font-medium text-[var(--text-body)] transition-all hover:border-[var(--border-soft)] hover:bg-[var(--surface-raised)] hover:text-[var(--text-strong)]"
               style={{ animationDelay: `${i * 50}ms` }}
             >
               <span>{link.label}</span>
-              <ArrowRight className="size-4 text-ink-500 transition-all group-hover:translate-x-0.5 group-hover:text-brand-300" />
+              <ArrowRight className="size-4 text-[var(--text-muted)] transition-all group-hover:translate-x-0.5 group-hover:text-brand-300" />
             </Link>
           ))}
-          <div className="mt-3 flex items-center gap-3 border-t border-white/[0.05] px-4 pt-4">
+          <div className="mt-3 flex items-center gap-3 border-t border-[var(--border-soft)] px-4 pt-4">
             <Link
               href={switchLocaleHref}
               onClick={() => setOpen(false)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-200"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-soft)] bg-[var(--surface-card)] px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[var(--text-body)]"
             >
               <Globe className="size-3.5" />
               {otherLocale}

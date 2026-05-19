@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { api } from '../../../../lib/api';
 import { BlockRenderer } from '../../../../components/BlockRenderer';
+import { PreviewBanner } from '../../../../components/PreviewBanner';
 import type { Locale } from '../../../../i18n';
 import type { Metadata } from 'next';
 
@@ -61,8 +62,13 @@ export default async function DynamicPage({
     };
   })();
 
+  const isPreview = searchParams.preview === 'true';
+
   return (
       <>
+        {isPreview && (
+            <PreviewBanner locale={params.locale} slug={params.slug} />
+        )}
         {faqJsonLd && (
             <script
                 type="application/ld+json"

@@ -31,8 +31,38 @@ export interface Page {
   seo: Partial<Record<Locale, SeoMeta>>;
   status: 'draft' | 'published';
   publishedAt: string | null;
+  scheduledAt: string | null;
+  version: number;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface Redirect {
+  id: string;
+  fromPath: string;
+  toPath: string;
+  statusCode: 301 | 302;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AuditLog {
+  id: string;
+  actorEmail: string;
+  action: string;
+  entityType: string;
+  entityId: string;
+  metadata: Record<string, unknown>;
+  createdAt: string;
+}
+
+export interface PageVersion {
+  id: string;
+  pageId: string;
+  version: number;
+  editedBy: string;
+  createdAt: string;
 }
 
 export interface ProductTranslation {

@@ -33,27 +33,26 @@ function getCoverGradient(slug: string) {
   const h = hashString(slug);
   // Hue rotation between cyan-ish (170-200) and electric-blue (210-250)
   const variant = h % 3;
+  // Corporate-blue cover tints (light theme). Soft, restrained — these sit
+  // inside a white card, so low-saturation blues, not neon.
   const palettes = [
-    // Cyan dominant
     {
-      stop1: 'rgba(8, 51, 68, 0.95)',
-      stop2: 'rgba(6, 182, 212, 0.55)',
-      stop3: 'rgba(103, 232, 249, 0.35)',
-      glow: 'rgba(165, 243, 252, 0.45)',
+      stop1: 'rgba(46, 99, 171, 0.16)',
+      stop2: 'rgba(46, 99, 171, 0.10)',
+      stop3: 'rgba(46, 99, 171, 0.04)',
+      glow: 'rgba(46, 99, 171, 0.12)',
     },
-    // Electric blue dominant
     {
-      stop1: 'rgba(30, 58, 138, 0.95)',
-      stop2: 'rgba(37, 99, 235, 0.55)',
-      stop3: 'rgba(96, 165, 250, 0.35)',
-      glow: 'rgba(147, 197, 253, 0.45)',
+      stop1: 'rgba(29, 63, 112, 0.18)',
+      stop2: 'rgba(46, 99, 171, 0.10)',
+      stop3: 'rgba(125, 167, 218, 0.06)',
+      glow: 'rgba(46, 99, 171, 0.10)',
     },
-    // Mixed
     {
-      stop1: 'rgba(14, 116, 144, 0.92)',
-      stop2: 'rgba(29, 78, 216, 0.55)',
-      stop3: 'rgba(34, 211, 238, 0.35)',
-      glow: 'rgba(34, 211, 238, 0.45)',
+      stop1: 'rgba(21, 42, 77, 0.16)',
+      stop2: 'rgba(35, 78, 138, 0.10)',
+      stop3: 'rgba(125, 167, 218, 0.05)',
+      glow: 'rgba(46, 99, 171, 0.12)',
     },
   ];
   const palette = palettes[variant];
@@ -87,10 +86,10 @@ export function BlogCard({ post, locale, index = 0, variant = 'default' }: BlogC
     >
       <Link
         href={`/${locale}/blog/${post.slug}`}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-white/[0.01] transition-all duration-500 hover:-translate-y-1 hover:border-brand-400/30 hover:from-white/[0.06]"
+        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-card)] transition-all duration-500 hover:-translate-y-1 hover:border-brand-500/40 hover:bg-[var(--surface-inset)]"
       >
         {/* Cover */}
-        <div className="relative aspect-[16/9] overflow-hidden bg-ink-900">
+        <div className="relative aspect-[16/9] overflow-hidden bg-[var(--surface-raised)]">
           <div
             className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105"
             style={{
@@ -104,25 +103,25 @@ export function BlogCard({ post, locale, index = 0, variant = 'default' }: BlogC
             }}
           />
           {/* Grid texture */}
-          <div className="absolute inset-0 bg-grid-sm opacity-30 mix-blend-overlay" />
+          <div className="absolute inset-0 bg-grid-sm opacity-[0.12]" />
           {/* Scan line */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
           {/* Bottom fade */}
-          <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface-card)]/40 via-transparent to-transparent" />
 
           {/* Center icon */}
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="relative">
               <div className="absolute inset-0 rounded-2xl bg-brand-300/30 blur-2xl transition-all duration-700 group-hover:bg-brand-300/55 group-hover:scale-125" />
-              <div className="relative flex size-16 items-center justify-center rounded-2xl border border-white/20 bg-white/[0.08] backdrop-blur-md transition-all duration-500 group-hover:border-white/35 group-hover:bg-white/[0.12] group-hover:scale-110 group-hover:rotate-3">
-                <CategoryIcon className="size-7 text-white" strokeWidth={1.5} />
+              <div className="relative flex size-16 items-center justify-center rounded-2xl border border-white/20 bg-[var(--surface-inset)] backdrop-blur-md transition-all duration-500 group-hover:border-white/35 group-hover:bg-white/[0.12] group-hover:scale-110 group-hover:rotate-3">
+                <CategoryIcon className="size-7 text-[var(--text-strong)]" strokeWidth={1.5} />
               </div>
             </div>
           </div>
 
           {/* Category badge */}
           <div className="absolute left-4 top-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-ink-950/70 px-3 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-white backdrop-blur-md">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/70 px-3 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-[var(--text-strong)] backdrop-blur-md">
               <span className="size-1.5 rounded-full bg-brand-400" />
               {post.category}
             </span>
@@ -131,7 +130,7 @@ export function BlogCard({ post, locale, index = 0, variant = 'default' }: BlogC
           {/* Reading time badge */}
           {content.readingTime && (
             <div className="absolute right-4 top-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-ink-950/70 px-2.5 py-1 font-mono text-[10.5px] text-white backdrop-blur-md">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/70 px-2.5 py-1 font-mono text-[10.5px] text-[var(--text-strong)] backdrop-blur-md">
                 <Clock className="size-3" />
                 {content.readingTime} min
               </span>
@@ -141,23 +140,23 @@ export function BlogCard({ post, locale, index = 0, variant = 'default' }: BlogC
 
         {/* Body */}
         <div className="flex flex-1 flex-col p-6">
-          <div className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-400">
+          <div className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
             {dateStr}
           </div>
 
           <h3
-            className={`mt-3 font-display font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-brand-200 ${
+            className={`mt-3 font-display font-semibold tracking-tight text-[var(--text-strong)] transition-colors duration-300 group-hover:text-brand-200 ${
               variant === 'featured' ? 'text-2xl md:text-3xl' : 'text-lg leading-snug'
             }`}
           >
             {content.title}
           </h3>
-          <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-300">
+          <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[var(--text-muted)]">
             {content.excerpt}
           </p>
 
-          <div className="mt-auto flex items-center justify-between border-t border-white/[0.05] pt-5 text-sm">
-            <span className="text-ink-400">{post.author}</span>
+          <div className="mt-auto flex items-center justify-between border-t border-[var(--border-soft)] pt-5 text-sm">
+            <span className="text-[var(--text-muted)]">{post.author}</span>
             <span className="inline-flex items-center gap-1 font-medium text-brand-300 transition-all duration-300 group-hover:gap-2 group-hover:text-brand-200">
               {locale === 'en' ? 'Read' : 'Oku'}
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-12" />

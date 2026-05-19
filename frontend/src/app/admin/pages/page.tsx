@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { CheckCircle2, Circle, Save, Layers, ExternalLink, Search, AlertCircle } from 'lucide-react';
+import { CheckCircle2, Circle, Save, Layers, ExternalLink, Search, AlertCircle, History, RotateCcw } from 'lucide-react';
 import { AdminShell, useToken } from '../../../components/AdminShell';
 import { api } from '../../../lib/api';
-import type { Page } from '../../../lib/types';
+import type { Page, PageVersion } from '../../../lib/types';
 
 export default function AdminPagesPage() {
   const token = useToken();
@@ -17,6 +17,36 @@ export default function AdminPagesPage() {
   const [error, setError] = useState('');
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
   const [query, setQuery] = useState('');
+  const [versions, setVersions] = useState<PageVersion[]>([]);
+  const [restoring, setRestoring] = useState<string | null>(null);
+
+  const loadVersions = async (pageId: string) => {
+    if (!token) return;
+    setVersions(
+      await api.adminListPageVersions(token, pageId).catch(() => []),
+    );
+  };
+
+  const restoreVersion = async (versionId: string) => {
+    if (!token || !editing) return;
+    setRestoring(versionId);
+    try {
+      const updated = await api.adminRestorePageVersion(
+        token,
+        editing.id,
+        versionId,
+      );
+      setEditing(updated);
+      setJsonText(JSON.stringify(updated.translations, null, 2));
+      setSeoText(JSON.stringify(updated.seo, null, 2));
+      await load();
+      await loadVersions(editing.id);
+    } catch {
+      setError('Restore failed.');
+    } finally {
+      setRestoring(null);
+    }
+  };
 
   const load = async () => {
     if (!token) return;
@@ -56,6 +86,7 @@ export default function AdminPagesPage() {
         translations,
         seo,
         status: editing.status,
+        scheduledAt: editing.scheduledAt,
       });
       setSaveState('saved');
       await load();
@@ -111,7 +142,10 @@ export default function AdminPagesPage() {
                         return (
                             <li key={p.id}>
                               <button
-                                  onClick={() => setEditing(p)}
+                                  onClick={() => {
+                                    setEditing(p);
+                                    void loadVersions(p.id);
+                                  }}
                                   className={`relative flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-white/[0.04] ${
                                       isActive ? 'bg-brand-500/[0.08]' : ''
                                   }`}
@@ -194,6 +228,93 @@ export default function AdminPagesPage() {
 
                       <div className="space-y-5 p-6">
                         <Field label="Slug" value={editing.slug} onChange={(v) => setEditing({ ...editing, slug: v })} />
+
+                        <div className="grid gap-4 sm:grid-cols-2">
+                          <div>
+                            <label className="block text-xs font-medium uppercase tracking-wider text-ink-400">
+                              Schedule publish (optional)
+                            </label>
+                            <input
+                                type="datetime-local"
+                                value={
+                                  editing.scheduledAt
+                                      ? new Date(editing.scheduledAt)
+                                          .toISOString()
+                                          .slice(0, 16)
+                                      : ''
+                                }
+                                onChange={(e) =>
+                                    setEditing({
+                                      ...editing,
+                                      scheduledAt: e.target.value
+                                          ? new Date(e.target.value).toISOString()
+                                          : null,
+                                    })
+                                }
+                                className="mt-2 h-11 w-full rounded-xl border border-white/10 bg-ink-950/60 px-4 text-sm text-white focus:border-brand-500/50 focus:outline-none"
+                            />
+                            <p className="mt-1.5 text-[11px] text-ink-500">
+                              A draft with a past/future time is auto-published
+                              by the scheduler.
+                            </p>
+                          </div>
+                          <div className="flex items-end">
+                            <a
+                                href={`/en/pages/${editing.slug}?preview=true`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/10 px-4 text-sm font-medium text-brand-300 transition-colors hover:border-brand-500/30 hover:bg-brand-500/[0.06]"
+                            >
+                              <ExternalLink className="size-4" />
+                              Open preview link
+                            </a>
+                          </div>
+                        </div>
+
+                        <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
+                          <div className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-ink-400">
+                            <History className="size-4 text-brand-300" />
+                            Version history
+                            <span className="text-ink-500">
+                              (current v{editing.version})
+                            </span>
+                          </div>
+                          {versions.length === 0 ? (
+                            <p className="text-xs text-ink-500">
+                              No previous versions yet. Each save creates a
+                              snapshot.
+                            </p>
+                          ) : (
+                            <ul className="max-h-44 space-y-1.5 overflow-y-auto">
+                              {versions.map((v) => (
+                                <li
+                                  key={v.id}
+                                  className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-xs"
+                                >
+                                  <span className="text-ink-200">
+                                    v{v.version}
+                                    <span className="ml-2 text-ink-500">
+                                      {new Date(
+                                        v.createdAt,
+                                      ).toLocaleString()}{' '}
+                                      · {v.editedBy}
+                                    </span>
+                                  </span>
+                                  <button
+                                    onClick={() => restoreVersion(v.id)}
+                                    disabled={restoring === v.id}
+                                    className="inline-flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 font-medium text-brand-300 transition-colors hover:border-brand-500/40 hover:bg-brand-500/[0.08] disabled:opacity-50"
+                                  >
+                                    <RotateCcw className="size-3" />
+                                    {restoring === v.id
+                                      ? 'Restoring…'
+                                      : 'Restore'}
+                                  </button>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
 
                         <div>
                           <label className="block text-xs font-medium uppercase tracking-wider text-ink-400">

@@ -13,51 +13,52 @@ const config: Config = {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
-        // Brand: signature electric cyan — datacentre / security console vibe
+        // Brand: Krontech corporate blue (matches the live krontech.com
+        // navy/blue identity). Token names preserved so no component edits.
         brand: {
-          50:  '#ecfeff',
-          100: '#cffafe',
-          200: '#a5f3fc',
-          300: '#67e8f9',
-          400: '#22d3ee',
-          500: '#06b6d4',
-          600: '#0891b2',
-          700: '#0e7490',
-          800: '#155e75',
-          900: '#164e63',
-          950: '#083344',
+          50:  '#eef4fb',
+          100: '#d6e4f5',
+          200: '#aec9ea',
+          300: '#7da7da',
+          400: '#4a80c5',
+          500: '#2e63ab',
+          600: '#234e8a',
+          700: '#1d3f70',
+          800: '#1a3460',
+          900: '#152a4d',
+          950: '#0e1c34',
         },
-        // Secondary — deep electric blue for gradients/accents
+        // Secondary — deep corporate blue for restrained accents
         electric: {
-          400: '#3b82f6',
-          500: '#2563eb',
-          600: '#1d4ed8',
-          700: '#1e40af',
-          900: '#1e3a8a',
+          400: '#3b6fb5',
+          500: '#2e63ab',
+          600: '#234e8a',
+          700: '#1d3f70',
+          900: '#152a4d',
         },
-        // Neutral ink — cool near-black scale
+        // Neutral ink — cool corporate grey scale (light-first)
         ink: {
-          50:  '#f5f7fa',
-          100: '#e8ecf2',
-          200: '#cbd2dd',
-          300: '#9aa3b2',
-          400: '#6b7384',
-          500: '#4b5366',
-          600: '#373d4d',
-          700: '#262b38',
-          800: '#181c26',
-          900: '#0e1117',
-          950: '#06080d',
+          50:  '#f7f9fc',
+          100: '#eef2f7',
+          200: '#dde3ec',
+          300: '#c2cad6',
+          400: '#8b95a5',
+          500: '#5d6675',
+          600: '#414a59',
+          700: '#2b3340',
+          800: '#1c222c',
+          900: '#11151c',
+          950: '#0b0e13',
         },
-        // Signal accent — green for "secure / live"
+        // Signal accent — restrained corporate green for "secure / live"
         signal: {
-          400: '#4ade80',
-          500: '#22c55e',
+          400: '#3fae6b',
+          500: '#2f9457',
         },
       },
       boxShadow: {
-        'glow-brand': '0 0 80px -12px rgba(34, 211, 238, 0.45)',
-        'glow-electric': '0 0 60px -10px rgba(59, 130, 246, 0.40)',
+        'glow-brand': '0 14px 40px -18px rgba(46, 99, 171, 0.35)',
+        'glow-electric': '0 14px 40px -18px rgba(35, 78, 138, 0.30)',
         'card': '0 18px 60px -22px rgba(6, 8, 13, 0.85)',
         'inner-line': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.06)',
       },
@@ -67,9 +68,9 @@ const config: Config = {
         'grid-pattern-dense':
           "linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)",
         'radial-fade':
-          'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(34, 211, 238, 0.18), transparent 60%)',
+          'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(46, 99, 171, 0.10), transparent 60%)',
         'radial-electric':
-          'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(59, 130, 246, 0.25), transparent 70%)',
+          'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(46, 99, 171, 0.10), transparent 70%)',
       },
       animation: {
         'fade-up': 'fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both',

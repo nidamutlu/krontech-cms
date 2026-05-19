@@ -33,11 +33,11 @@ const sizeStyles: Record<Size, string> = {
 
 const variantStyles: Record<Variant, string> = {
   primary:
-    'btn-beam relative bg-gradient-to-b from-brand-400 to-brand-500 text-ink-950 shadow-glow-brand ring-1 ring-inset ring-white/30 hover:from-brand-300 hover:to-brand-400 hover:shadow-[0_0_100px_-12px_rgba(34,211,238,0.65)] active:from-brand-500 active:to-brand-600 disabled:opacity-50 disabled:cursor-not-allowed',
+    'btn-beam relative bg-brand-600 text-white shadow-[0_8px_20px_-10px_rgba(46,99,171,0.55)] hover:bg-brand-700 active:bg-brand-800 disabled:opacity-50 disabled:cursor-not-allowed',
   secondary:
-    'border border-white/[0.10] bg-white/[0.03] text-white backdrop-blur-sm hover:border-brand-400/40 hover:bg-brand-400/[0.06] hover:text-white disabled:opacity-50',
+    'border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--text-strong)] hover:border-brand-500/50 hover:bg-brand-500/[0.05] disabled:opacity-50',
   ghost:
-    'text-ink-200 hover:bg-white/[0.04] hover:text-white disabled:opacity-50',
+    'text-[var(--text-body)] hover:bg-[var(--surface-raised)] hover:text-[var(--text-strong)] disabled:opacity-50',
 };
 
 export function Button(props: ButtonProps) {
