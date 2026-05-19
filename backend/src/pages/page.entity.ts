@@ -54,6 +54,16 @@ export class Page {
   @Column({ type: 'timestamptz', nullable: true })
   publishedAt!: Date | null;
 
+  /**
+   * When set and in the future, a scheduler promotes the page to
+   * `published` automatically once this timestamp passes.
+   */
+  @Column({ type: 'timestamptz', nullable: true })
+  scheduledAt!: Date | null;
+
+  @Column({ type: 'int', default: 1 })
+  version!: number;
+
   @CreateDateColumn()
   createdAt!: Date;
 

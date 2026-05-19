@@ -1,6 +1,6 @@
 import {
-  IsArray,
   IsIn,
+  IsISO8601,
   IsObject,
   IsOptional,
   IsString,
@@ -23,6 +23,10 @@ export class CreatePageDto {
   @IsIn(['draft', 'published'])
   @IsOptional()
   status?: PageStatus;
+
+  @IsISO8601()
+  @IsOptional()
+  scheduledAt?: string;
 }
 
 export class UpdatePageDto {
@@ -42,4 +46,8 @@ export class UpdatePageDto {
   @IsIn(['draft', 'published'])
   @IsOptional()
   status?: PageStatus;
+
+  @IsISO8601()
+  @IsOptional()
+  scheduledAt?: string | null;
 }

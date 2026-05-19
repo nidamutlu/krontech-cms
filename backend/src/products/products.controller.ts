@@ -28,8 +28,8 @@ export class ProductsController {
   }
 
   @Get(':slug')
-  bySlug(@Param('slug') slug: string) {
-    return this.service.findBySlug(slug);
+  bySlug(@Param('slug') slug: string, @Query('preview') preview?: string) {
+    return this.service.findBySlug(slug, preview === 'true');
   }
 
   @Post()

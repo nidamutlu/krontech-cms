@@ -3,6 +3,7 @@ import { UsersService } from '../users/users.service';
 import { ProductsService } from '../products/products.service';
 import { PostsService } from '../posts/posts.service';
 import { PagesService } from '../pages/pages.service';
+import { RedirectsService } from '../redirects/redirects.service';
 import { Role } from '../common/enums/role.enum';
 
 @Injectable()
@@ -14,6 +15,7 @@ export class SeedService {
     private readonly products: ProductsService,
     private readonly posts: PostsService,
     private readonly pages: PagesService,
+    private readonly redirects: RedirectsService,
   ) {}
 
   async run(): Promise<void> {
@@ -21,7 +23,23 @@ export class SeedService {
     await this.seedProducts();
     await this.seedPosts();
     await this.seedPages();
+    await this.seedRedirects();
     this.logger.log('Seed complete');
+  }
+
+  private async seedRedirects(): Promise<void> {
+    const existing = await this.redirects.findAll();
+    if (existing.length > 0) return;
+    // Sample legacy -> new mappings illustrating the URL migration strategy.
+    const samples = [
+      { fromPath: '/kron-pam', toPath: '/en/products/kron-pam' },
+      { fromPath: '/aaa', toPath: '/en/products/kron-aaa' },
+      { fromPath: '/blog', toPath: '/en/blog' },
+    ];
+    for (const s of samples) {
+      await this.redirects.create({ ...s, statusCode: 301, active: true });
+    }
+    this.logger.log(`Seeded ${samples.length} sample redirects`);
   }
 
   private async seedUsers(): Promise<void> {

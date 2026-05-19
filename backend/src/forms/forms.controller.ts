@@ -7,9 +7,12 @@ import {
   Param,
   Patch,
   Post,
+  Res,
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
+import { Response as ExpressResponse } from 'express';
 import { IsIn } from 'class-validator';
 import { FormsService } from './forms.service';
 import { SubmitFormDto } from './dto/form.dto';
@@ -29,6 +32,7 @@ export class FormsController {
   constructor(private readonly service: FormsService) {}
 
   @Post('submit')
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   submit(@Body() dto: SubmitFormDto, @Ip() ip: string) {
     return this.service.submit(dto, ip);
   }
@@ -39,6 +43,20 @@ export class FormsController {
   @Roles(Role.ADMIN, Role.EDITOR)
   list() {
     return this.service.list();
+  }
+
+  @Get('submissions/export')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.ADMIN, Role.EDITOR)
+  async export(@Res() res: ExpressResponse) {
+    const csv = await this.service.exportCsv();
+    res.setHeader('Content-Type', 'text/csv');
+    res.setHeader(
+      'Content-Disposition',
+      'attachment; filename="form-submissions.csv"',
+    );
+    res.send(csv);
   }
 
   @Patch('submissions/:id')

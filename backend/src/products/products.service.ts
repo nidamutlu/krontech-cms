@@ -22,7 +22,12 @@ export class ProductsService {
     );
   }
 
-  async findBySlug(slug: string): Promise<Product> {
+  async findBySlug(slug: string, includeDrafts = false): Promise<Product> {
+    if (includeDrafts) {
+      const product = await this.repo.findOne({ where: { slug } });
+      if (!product) throw new NotFoundException(`Product "${slug}" not found`);
+      return product;
+    }
     return this.cache.wrap(`products:slug:${slug}`, async () => {
       const product = await this.repo.findOne({ where: { slug, status: 'published' } });
       if (!product) throw new NotFoundException(`Product "${slug}" not found`);
