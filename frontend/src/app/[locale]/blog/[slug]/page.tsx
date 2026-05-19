@@ -6,12 +6,7 @@ import { CTASection } from '../../../../components/CTASection';
 import type { Locale } from '../../../../i18n';
 import type { Metadata } from 'next';
 
-export const revalidate = 60;
-
-export async function generateStaticParams() {
-  const posts = await api.getPosts().catch(() => []);
-  return posts.map((p) => ({ slug: p.slug }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,

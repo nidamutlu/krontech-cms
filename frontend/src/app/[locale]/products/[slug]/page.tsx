@@ -8,12 +8,7 @@ import { t } from '../../../../lib/dictionaries';
 import type { Locale } from '../../../../i18n';
 import type { Metadata } from 'next';
 
-export const revalidate = 60;
-
-export async function generateStaticParams() {
-  const products = await api.getProducts().catch(() => []);
-  return products.map((p) => ({ slug: p.slug }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
                                          params,
