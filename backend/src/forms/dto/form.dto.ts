@@ -45,7 +45,6 @@ export class SubmitFormDto {
   @IsOptional()
   locale?: string;
 
-  // Honeypot field — must be empty
   @IsString()
   @IsOptional()
   @MaxLength(0)

@@ -3,10 +3,6 @@ import { INestApplication, ValidationPipe } from '@nestjs/common';
 import request, { Response } from 'supertest';
 import { AppModule } from '../src/app.module';
 
-/**
- * Integration coverage for the assignment-critical SEO / redirect / audit
- * endpoints that the auth e2e suite does not exercise.
- */
 describe('SEO, Redirects & Audit (e2e)', () => {
   let app: INestApplication;
   let adminToken: string;

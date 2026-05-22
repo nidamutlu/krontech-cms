@@ -32,7 +32,6 @@ export class PagesService {
   }
 
   async findBySlug(slug: string, includeDrafts = false): Promise<Page> {
-    // Preview (draft) reads must never be cached so editors see changes instantly.
     if (includeDrafts) {
       const page = await this.repo.findOne({ where: { slug } });
       if (!page) throw new NotFoundException(`Page "${slug}" not found`);
@@ -61,12 +60,6 @@ export class PagesService {
     });
   }
 
-  /**
-   * Restore a page to a previous version. Rather than destructively
-   * overwriting history, the old snapshot's content is written as a NEW
-   * version (forward-only history), the audit log records the restore, and
-   * the public cache is invalidated so the rollback is visible immediately.
-   */
   async restoreVersion(
     pageId: string,
     versionId: string,
@@ -139,7 +132,6 @@ export class PagesService {
             : null,
     });
 
-    // Set publishedAt only on the draft -> published transition.
     if (dto.status === 'published' && !wasPublished) {
       next.publishedAt = new Date();
       next.scheduledAt = null;
@@ -189,11 +181,6 @@ export class PagesService {
     );
   }
 
-  /**
-   * Scheduled-publish worker. Runs every 30s; promotes any draft page whose
-   * scheduledAt is now in the past (the "Zamanlanmis yayin" requirement).
-   * On promotion it invalidates cache so the page goes live next cache cycle.
-   */
   @Interval(30_000)
   async runScheduledPublishing(): Promise<void> {
     const due = await this.repo.find({

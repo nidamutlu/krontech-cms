@@ -28,10 +28,8 @@ async function bootstrap(): Promise<void> {
     }),
   );
 
-  // Consistent JSON error envelope for every thrown error.
   app.useGlobalFilters(new AllExceptionsFilter());
 
-  // Serve locally-stored uploaded media (local storage driver).
   app.useStaticAssets(process.env.UPLOAD_DIR ?? join(__dirname, '..', 'uploads'), {
     prefix: '/uploads/',
   });

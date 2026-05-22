@@ -16,11 +16,6 @@ interface ErrorBody {
   timestamp: string;
 }
 
-/**
- * Catches every thrown error and returns a consistent JSON envelope.
- * Without this, unhandled errors leak stack traces and inconsistent shapes,
- * which makes the API hard to consume from the Next.js frontend.
- */
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
   private readonly logger = new Logger(AllExceptionsFilter.name);

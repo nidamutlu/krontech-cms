@@ -7,11 +7,6 @@ import {
 } from 'typeorm';
 import type { SeoMeta, Translation } from './page.entity';
 
-/**
- * Basic-level versioning (assignment: "Versiyonlama (temel seviyede)").
- * A snapshot of a page's translatable content is written on every update,
- * so editors can see history and (manually) restore.
- */
 @Entity('page_versions')
 export class PageVersion {
   @PrimaryGeneratedColumn('uuid')

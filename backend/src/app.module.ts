@@ -58,7 +58,7 @@ class HealthController {
         AuditLog,
         Redirect,
       ],
-      synchronize: true,
+      synchronize: process.env.DATABASE_SYNCHRONIZE !== 'false',
       retryAttempts: 20,
       retryDelay: 3000,
     }),

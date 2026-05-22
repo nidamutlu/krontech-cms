@@ -21,7 +21,6 @@ import { Role } from '../common/enums/role.enum';
 export class RedirectsController {
   constructor(private readonly service: RedirectsService) {}
 
-  /** Public — consumed by the Next.js middleware. */
   @Get('map')
   map() {
     return this.service.findActiveMap();

@@ -26,8 +26,6 @@ export class PostsService {
   }
 
   async findBySlug(slug: string, includeDrafts = false): Promise<Post> {
-    // Preview reads must bypass cache and the published filter so editors
-    // can view drafts via ?preview=true (consistent with Pages).
     if (includeDrafts) {
       const post = await this.repo.findOne({ where: { slug } });
       if (!post) throw new NotFoundException(`Post "${slug}" not found`);

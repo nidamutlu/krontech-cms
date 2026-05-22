@@ -11,7 +11,7 @@ import type { SeoMeta } from '../pages/page.entity';
 export interface PostTranslation {
   title: string;
   excerpt: string;
-  body: string; // HTML / Markdown rendered HTML
+  body: string;
   readingTime?: number;
 }
 

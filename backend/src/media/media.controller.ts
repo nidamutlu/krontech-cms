@@ -69,11 +69,7 @@ export class MediaController {
     return this.service.findAll();
   }
 
-  /**
-   * Real multipart upload. The file is streamed through the StorageService
-   * (local disk or S3-compatible) and a reusable Media record is created so
-   * the same asset can be referenced from many pages/products.
-   */
+
   @Post('upload')
   @ApiBearerAuth()
   @ApiConsumes('multipart/form-data')
@@ -116,7 +112,6 @@ export class MediaController {
     });
   }
 
-  /** Register an externally-hosted asset (kept for backwards compatibility). */
   @Post()
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard, RolesGuard)

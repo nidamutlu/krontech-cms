@@ -9,8 +9,7 @@ import {
 export type AuditAction = 'create' | 'update' | 'delete' | 'publish' | 'unpublish' | 'login';
 
 /**
- * Basic-level audit log (assignment: "Audit log (temel seviyede)").
- * Every mutating admin action records who did what to which entity.
+ * Basic-level audit log
  */
 @Entity('audit_logs')
 export class AuditLog {

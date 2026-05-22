@@ -47,7 +47,7 @@ export class FormsService {
       entityId: saved.id,
       metadata: { formType: saved.formType },
     });
-    // Fire-and-forget outbound webhook (e.g. CRM / Slack / Zapier).
+
     void this.dispatchWebhook(saved);
     return { ok: true, id: saved.id };
   }
@@ -77,7 +77,7 @@ export class FormsService {
     return this.repo.count();
   }
 
-  /** Export every submission as a CSV string (assignment: "Export"). */
+
   async exportCsv(): Promise<string> {
     const rows = await this.list();
     const header = [
@@ -119,10 +119,7 @@ export class FormsService {
     return [header.join(','), ...lines].join('\n');
   }
 
-  /**
-   * Webhook dispatch (assignment: "Export veya webhook"). Non-blocking; a
-   * failed webhook never fails the user's form submission.
-   */
+
   private async dispatchWebhook(submission: FormSubmission): Promise<void> {
     const url = process.env.FORM_WEBHOOK_URL;
     if (!url) return;

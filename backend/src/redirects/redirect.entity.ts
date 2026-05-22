@@ -7,11 +7,6 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 
-/**
- * Manages 301/302 redirects so the legacy krontech.com URL structure can be
- * preserved during migration (assignment: "Mevcut URL yapisi korunarak gecis"
- * / "Redirect yonetimi" / "SEO kaybi nasil minimize edilecek").
- */
 @Entity('redirects')
 export class Redirect {
   @PrimaryGeneratedColumn('uuid')

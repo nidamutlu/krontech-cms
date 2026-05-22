@@ -33,7 +33,6 @@ describe('RedirectsService', () => {
       opts?.where?.active ? rows.filter((r) => r.active) : rows,
     ),
   };
-  // Cache passthrough: always execute the producer.
   const cacheMock = {
     wrap: jest.fn(async (_k: string, fn: () => Promise<unknown>) => fn()),
     invalidate: jest.fn(async () => undefined),

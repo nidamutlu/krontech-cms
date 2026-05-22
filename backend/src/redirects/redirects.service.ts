@@ -16,10 +16,6 @@ export class RedirectsService {
     return this.repo.find({ order: { createdAt: 'DESC' } });
   }
 
-  /**
-   * Public lookup used by the Next.js middleware on every request, so it is
-   * cached aggressively and only invalidated when redirects change.
-   */
   async findActiveMap(): Promise<Record<string, { to: string; code: number }>> {
     return this.cache.wrap('redirects:map', async () => {
       const rows = await this.repo.find({ where: { active: true } });

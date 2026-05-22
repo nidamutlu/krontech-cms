@@ -29,7 +29,6 @@ export class AuditService {
         }),
       );
     } catch (e) {
-      // Audit logging must never break the primary operation.
       this.logger.warn(`Failed to write audit log: ${(e as Error).message}`);
     }
   }
