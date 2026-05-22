@@ -1,12 +1,12 @@
 import type { Locale } from '../i18n';
 
 export type ContentBlock =
-  | { type: 'hero'; eyebrow?: string; title: string; subtitle?: string; cta?: { label: string; href: string }; backgroundImage?: string }
-  | { type: 'features'; title: string; items: { title: string; description: string; icon?: string }[] }
-  | { type: 'stats'; title?: string; items: { label: string; value: string }[] }
-  | { type: 'faq'; title: string; items: { question: string; answer: string }[] }
-  | { type: 'cta'; title: string; description?: string; cta: { label: string; href: string } }
-  | { type: 'richText'; html: string };
+    | { type: 'hero'; eyebrow?: string; title: string; subtitle?: string; cta?: { label: string; href: string }; backgroundImage?: string }
+    | { type: 'features'; title: string; items: { title: string; description: string; icon?: string }[] }
+    | { type: 'stats'; title?: string; items: { label: string; value: string }[] }
+    | { type: 'faq'; title: string; items: { question: string; answer: string }[] }
+    | { type: 'cta'; title: string; description?: string; cta: { label: string; href: string } }
+    | { type: 'richText'; html: string };
 
 export interface SeoMeta {
   metaTitle?: string;
@@ -120,5 +120,16 @@ export interface FormSubmission {
   marketingConsent: boolean;
   locale: string;
   status: 'new' | 'read' | 'handled';
+  createdAt: string;
+}
+
+export interface MediaAsset {
+  id: string;
+  filename: string;
+  mimeType: string;
+  size: number;
+  url: string;
+  alt: string;
+  uploadedBy: string;
   createdAt: string;
 }

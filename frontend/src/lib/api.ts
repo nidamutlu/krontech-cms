@@ -6,6 +6,7 @@ import type {
   Redirect,
   AuditLog,
   PageVersion,
+  MediaAsset,
 } from './types';
 
 const PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
@@ -149,6 +150,28 @@ export const api = {
           undefined,
           token,
       ),
+
+  // Media library
+  adminListMedia: (token: string) =>
+      apiFetch<MediaAsset[]>('/media', { token, cache: 'no-store' }),
+  adminUploadMedia: async (token: string, file: File, alt: string): Promise<MediaAsset> => {
+    const form = new FormData();
+    form.append('file', file);
+    if (alt) form.append('alt', alt);
+    const res = await fetch(`${baseUrl()}/api/media/upload`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: form,
+      cache: 'no-store',
+    });
+    if (!res.ok) {
+      const text = await res.text().catch(() => '');
+      throw new Error(text || `Upload failed (${res.status})`);
+    }
+    return res.json() as Promise<MediaAsset>;
+  },
+  adminDeleteMedia: (token: string, id: string) =>
+      apiSend<{ ok: true; id: string }>(`/media/${id}`, 'DELETE', undefined, token),
 };
 
 export { PUBLIC_API_URL };

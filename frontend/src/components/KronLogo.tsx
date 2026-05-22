@@ -7,7 +7,7 @@ interface KronLogoProps {
 export function KronLogo({ size = 'md' }: KronLogoProps) {
     const dims = {
         sm: { h: 32, w: 104 },
-        md: { h: 44, w: 142 },
+        md: { h: 48, w: 155 },
         lg: { h: 56, w: 180 },
     }[size];
 

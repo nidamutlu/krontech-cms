@@ -65,6 +65,92 @@ export const dict = {
       newsletter: 'Subscribe to our newsletter',
       newsletterCta: 'Subscribe',
     },
+    about: {
+      eyebrow: 'About Kron',
+      title: 'The trusted technology partner of mission-critical enterprises',
+      subtitle:
+          'For 18 years, Kron has engineered the invisible infrastructure that keeps banks, telecoms, energy grids, and governments secure — across 35+ countries and over 1,500 deployments.',
+      ctaPrimary: 'Talk to our team',
+      ctaSecondary: 'See our products',
+      storyEyebrow: 'Our story',
+      storyTitle: 'Built by engineers, trusted by enterprises',
+      storyBody1:
+          'Founded in 2007 in Istanbul, Kron started with a clear belief: that the most critical systems deserve the most rigorous security. We began by serving telecom operators — the backbone of digital infrastructure — and grew into a global cybersecurity company recognized by KuppingerCole as a Leader across multiple categories.',
+      storyBody2:
+          'Today, Kron consists of competent engineers and researchers united under values of team spirit, innovation, curiosity, and honesty within an unlayered organizational structure. We strategically prioritize our human assets in the global race for developing new-generation technologies.',
+      storyBody3:
+          'From privileged access management to data security and telecom analytics, every product we build serves the same purpose: protecting what matters most, without compromise.',
+      timeline: [
+        { year: '2007', label: 'Founded in Istanbul' },
+        { year: '2014', label: 'Expanded to 10+ countries' },
+        { year: '2019', label: 'KuppingerCole Leader recognition' },
+        { year: '2024', label: '1,500+ deployments worldwide' },
+        { year: '2026', label: 'Securing 35+ countries today' },
+      ],
+      valuesEyebrow: 'What we stand for',
+      valuesTitle: 'The values that shape our work',
+      valuesSubtitle:
+          'These are not posters on a wall. They guide how we hire, how we build, and how we serve our customers every day.',
+      values: [
+        {
+          title: 'Team spirit',
+          description: 'We move as one unit. No silos, no hierarchies that slow us down — just shared purpose.',
+          icon: 'users',
+        },
+        {
+          title: 'Innovation',
+          description: 'We invest in R&D continuously because security threats never stand still, and neither do we.',
+          icon: 'lightbulb',
+        },
+        {
+          title: 'Curiosity',
+          description: 'We ask the harder questions. Every product decision starts with deep understanding of the customer problem.',
+          icon: 'compass',
+        },
+        {
+          title: 'Communication',
+          description: 'Clear, direct, and transparent — both inside the company and with our partners.',
+          icon: 'message-circle',
+        },
+        {
+          title: 'Passion',
+          description: 'We care about cybersecurity as a craft. The work matters because the systems we protect matter.',
+          icon: 'flame',
+        },
+        {
+          title: 'Courage',
+          description: 'We take on hard problems others avoid. Mission-critical means there is no room for shortcuts.',
+          icon: 'shield',
+        },
+        {
+          title: 'Honesty',
+          description: 'We say what we mean, even when it is uncomfortable. Trust is earned through consistency.',
+          icon: 'badge-check',
+        },
+      ],
+      officesEyebrow: 'Global presence',
+      officesTitle: 'Close to our customers, wherever they operate',
+      officesSubtitle:
+          'With offices across three continents, our teams are positioned to deliver fast response and deep local expertise.',
+      offices: [
+        { city: 'Istanbul', country: 'Türkiye', role: 'Global HQ', lat: 41.0082, lng: 28.9784 },
+        { city: 'Ankara', country: 'Türkiye', role: 'Engineering', lat: 39.9334, lng: 32.8597 },
+        { city: 'Izmir', country: 'Türkiye', role: 'R&D Center', lat: 38.4237, lng: 27.1428 },
+        { city: 'New Jersey', country: 'United States', role: 'Americas Office', lat: 40.0583, lng: -74.4057 },
+      ],
+      statsEyebrow: 'By the numbers',
+      statsTitle: 'A track record built on trust',
+      statsItems: [
+        { value: '18+', label: 'Years of engineering' },
+        { value: '1,500+', label: 'Deployments worldwide' },
+        { value: '35+', label: 'Countries served' },
+        { value: '200+', label: 'Active partners' },
+      ],
+      ctaTitle: 'Want to see how we can secure your enterprise?',
+      ctaSubtitle:
+          'Our engineers are ready to discuss your environment and design a deployment that fits your needs.',
+      ctaButton: 'Schedule a conversation',
+    },
   },
   tr: {
     nav: {
@@ -128,6 +214,92 @@ export const dict = {
       copyright: '© 2007–2026 Kron. Tüm hakları saklıdır.',
       newsletter: 'Bültenimize abone olun',
       newsletterCta: 'Abone ol',
+    },
+    about: {
+      eyebrow: 'Hakkımızda',
+      title: 'Kritik kurumların güvendiği teknoloji ortağı',
+      subtitle:
+          '18 yıldır Kron, bankaları, telekomları, enerji şebekelerini ve devletleri güvence altına alan görünmez altyapıyı inşa ediyor — 35+ ülkede ve 1.500\'ü aşkın kurulumla.',
+      ctaPrimary: 'Ekibimizle görüşün',
+      ctaSecondary: 'Ürünlerimizi inceleyin',
+      storyEyebrow: 'Hikayemiz',
+      storyTitle: 'Mühendisler tarafından inşa edildi, kurumlar tarafından güvenildi',
+      storyBody1:
+          '2007 yılında İstanbul\'da kurulan Kron, net bir inançla yola çıktı: en kritik sistemler en titiz güvenliği hak eder. Dijital altyapının omurgası olan telekom operatörlerine hizmet vererek başladık ve KuppingerCole tarafından birden fazla kategoride Lider olarak tanınan global bir siber güvenlik şirketine dönüştük.',
+      storyBody2:
+          'Bugün Kron; takım ruhu, inovasyon, merak ve dürüstlük değerleri etrafında birleşmiş, hiyerarşisiz bir organizasyon yapısı içinde alanlarında saygın yetkin mühendis ve araştırmacılardan oluşuyor. Yeni nesil teknolojiler geliştirme yarışında stratejik olarak insan kaynağımıza öncelik veriyoruz.',
+      storyBody3:
+          'Ayrıcalıklı erişim yönetiminden veri güvenliğine, telekom analitiğine kadar geliştirdiğimiz her ürün aynı amaca hizmet ediyor: en kritik olanı, ödün vermeden korumak.',
+      timeline: [
+        { year: '2007', label: 'İstanbul\'da kuruldu' },
+        { year: '2014', label: '10+ ülkeye genişledi' },
+        { year: '2019', label: 'KuppingerCole Lider unvanı' },
+        { year: '2024', label: '1.500+ küresel kurulum' },
+        { year: '2026', label: 'Bugün 35+ ülkede güvenlik sağlıyor' },
+      ],
+      valuesEyebrow: 'Neyi savunuyoruz',
+      valuesTitle: 'Çalışmamızı şekillendiren değerler',
+      valuesSubtitle:
+          'Bunlar duvardaki posterler değil. İşe alımdan ürün geliştirmeye, müşteri hizmetine kadar her gün bizi yönlendiriyor.',
+      values: [
+        {
+          title: 'Takım ruhu',
+          description: 'Tek bir birim olarak hareket ederiz. Silolar yok, bizi yavaşlatan hiyerarşiler yok — sadece ortak amaç.',
+          icon: 'users',
+        },
+        {
+          title: 'İnovasyon',
+          description: 'Ar-Ge\'ye sürekli yatırım yapıyoruz çünkü güvenlik tehditleri asla durmuyor, biz de durmuyoruz.',
+          icon: 'lightbulb',
+        },
+        {
+          title: 'Merak',
+          description: 'Daha zor soruları soruyoruz. Her ürün kararı, müşteri probleminin derinden anlaşılmasıyla başlar.',
+          icon: 'compass',
+        },
+        {
+          title: 'İletişim',
+          description: 'Net, doğrudan ve şeffaf — hem şirket içinde hem de iş ortaklarımızla.',
+          icon: 'message-circle',
+        },
+        {
+          title: 'Tutku',
+          description: 'Siber güvenliği bir zanaat olarak görüyoruz. Koruduğumuz sistemler önemli olduğu için yaptığımız iş önemli.',
+          icon: 'flame',
+        },
+        {
+          title: 'Cesaret',
+          description: 'Başkalarının kaçındığı zor problemleri üstleniyoruz. Kritik öneme sahip işlerde kestirme yola yer yoktur.',
+          icon: 'shield',
+        },
+        {
+          title: 'Dürüstlük',
+          description: 'Söylediğimizi yaparız, rahatsız edici olsa bile. Güven, tutarlılıkla kazanılır.',
+          icon: 'badge-check',
+        },
+      ],
+      officesEyebrow: 'Küresel varlık',
+      officesTitle: 'Müşterilerimizin olduğu her yerde, yanlarındayız',
+      officesSubtitle:
+          'Üç kıtaya yayılan ofislerimizle ekiplerimiz hızlı yanıt ve derin yerel uzmanlık sunmak için konumlandırılmıştır.',
+      offices: [
+        { city: 'İstanbul', country: 'Türkiye', role: 'Genel Merkez', lat: 41.0082, lng: 28.9784 },
+        { city: 'Ankara', country: 'Türkiye', role: 'Mühendislik', lat: 39.9334, lng: 32.8597 },
+        { city: 'İzmir', country: 'Türkiye', role: 'Ar-Ge Merkezi', lat: 38.4237, lng: 27.1428 },
+        { city: 'New Jersey', country: 'Amerika Birleşik Devletleri', role: 'Amerika Ofisi', lat: 40.0583, lng: -74.4057 },
+      ],
+      statsEyebrow: 'Rakamlarla',
+      statsTitle: 'Güvenle inşa edilmiş bir sicil',
+      statsItems: [
+        { value: '18+', label: 'Yıllık mühendislik' },
+        { value: '1.500+', label: 'Küresel kurulum' },
+        { value: '35+', label: 'Hizmet verilen ülke' },
+        { value: '200+', label: 'Aktif iş ortağı' },
+      ],
+      ctaTitle: 'Kurumunuzu nasıl güvence altına alabileceğimizi görmek ister misiniz?',
+      ctaSubtitle:
+          'Mühendislerimiz, ortamınızı tartışmak ve ihtiyaçlarınıza uygun bir kurulum tasarlamak için hazır.',
+      ctaButton: 'Görüşme planlayın',
     },
   },
 } as const;

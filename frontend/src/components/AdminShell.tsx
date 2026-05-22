@@ -11,6 +11,7 @@ import {
   Inbox,
   Repeat,
   ScrollText,
+  Image as ImageIcon,
   LogOut,
   ExternalLink,
 } from 'lucide-react';
@@ -58,6 +59,7 @@ export function AdminShell({ children, title }: { children: ReactNode; title: st
     { href: '/admin/products', label: 'Products', icon: <Package className="size-4" /> },
     { href: '/admin/posts', label: 'Blog Posts', icon: <FileText className="size-4" /> },
     { href: '/admin/pages', label: 'Pages', icon: <Layers className="size-4" /> },
+    { href: '/admin/media', label: 'Media', icon: <ImageIcon className="size-4" /> },
     { href: '/admin/forms', label: 'Form Submissions', icon: <Inbox className="size-4" /> },
     { href: '/admin/redirects', label: 'Redirects', icon: <Repeat className="size-4" /> },
     { href: '/admin/audit', label: 'Audit Log', icon: <ScrollText className="size-4" /> },
@@ -73,15 +75,15 @@ export function AdminShell({ children, title }: { children: ReactNode; title: st
 
   if (!ready) {
     return (
-        <div className="flex min-h-screen items-center justify-center bg-ink-950 text-ink-300">
-          <div className="size-8 animate-spin rounded-full border-2 border-brand-400 border-t-transparent" />
+        <div className="flex min-h-screen items-center justify-center bg-[var(--admin-page,#f5f7fa)] text-[var(--admin-text-muted,#5d6675)]">
+          <div className="size-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
         </div>
     );
   }
 
   return (
-      <div className="flex min-h-screen bg-ink-950 text-ink-100">
-        <aside className="hidden w-64 flex-shrink-0 border-r border-white/5 bg-ink-950 md:flex md:flex-col">
+      <div className="flex min-h-screen">
+        <aside className="hidden w-64 flex-shrink-0 border-r border-[var(--admin-border-faint,rgba(20,42,77,0.06))] bg-white md:flex md:flex-col">
           <div className="flex h-20 items-center border-b border-white/5 px-6">
             <Link href="/admin" aria-label="Kron CMS">
               <KronLogo size="sm" />
@@ -155,7 +157,7 @@ export function AdminShell({ children, title }: { children: ReactNode; title: st
         </aside>
 
         <div className="flex flex-1 flex-col">
-          <header className="sticky top-0 z-10 border-b border-white/5 bg-ink-950/80 backdrop-blur-xl">
+          <header className="sticky top-0 z-10 border-b border-[var(--admin-border-faint,rgba(20,42,77,0.06))] bg-white/80 backdrop-blur-xl">
             <div className="flex h-20 items-center justify-between px-6 lg:px-10">
               <div>
                 <div className="text-[11px] font-medium uppercase tracking-widest text-ink-500">

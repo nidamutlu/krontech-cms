@@ -11,8 +11,6 @@ interface RedirectEntry {
   code: number;
 }
 
-// Cache the redirect map in module scope for the lifetime of the lambda
-// instance with a short TTL, so we don't hit the API on every request.
 let cachedMap: Record<string, RedirectEntry> | null = null;
 let cachedAt = 0;
 const TTL_MS = 60_000;
@@ -29,7 +27,6 @@ async function getRedirectMap(): Promise<Record<string, RedirectEntry>> {
       cachedAt = now;
     }
   } catch {
-    // On failure, fall back to whatever we have (or empty) — never block.
   }
   return cachedMap ?? {};
 }
@@ -37,7 +34,7 @@ async function getRedirectMap(): Promise<Record<string, RedirectEntry>> {
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  // Skip static, API, admin.
+
   if (
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api') ||
@@ -50,7 +47,6 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 1. CMS-managed redirects (legacy URL migration / SEO preservation).
   const map = await getRedirectMap();
   const hit = map[pathname];
   if (hit) {
@@ -60,7 +56,6 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(target, hit.code === 302 ? 302 : 301);
   }
 
-  // 2. Locale enforcement.
   const hasLocale = locales.some(
     (l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`),
   );

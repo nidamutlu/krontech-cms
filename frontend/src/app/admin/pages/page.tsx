@@ -4,15 +4,34 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Circle, Save, Layers, ExternalLink, Search, AlertCircle, History, RotateCcw } from 'lucide-react';
 import { AdminShell, useToken } from '../../../components/AdminShell';
+import { PageBlockEditor } from '../../../components/admin/PageBlockEditor';
 import { api } from '../../../lib/api';
-import type { Page, PageVersion } from '../../../lib/types';
+import type { ContentBlock, Page, PageTranslation, PageVersion } from '../../../lib/types';
+
+interface LocaleEdit {
+  title: string;
+  description: string;
+  blocks: ContentBlock[];
+}
+
+const EMPTY_LOCALE: LocaleEdit = { title: '', description: '', blocks: [] };
+
+function toLocaleEdit(tr: PageTranslation | undefined): LocaleEdit {
+  if (!tr) return { ...EMPTY_LOCALE, blocks: [] };
+  return {
+    title: tr.title ?? '',
+    description: tr.description ?? '',
+    blocks: Array.isArray(tr.blocks) ? tr.blocks : [],
+  };
+}
 
 export default function AdminPagesPage() {
   const token = useToken();
   const [pages, setPages] = useState<Page[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Page | null>(null);
-  const [jsonText, setJsonText] = useState('');
+  const [en, setEn] = useState<LocaleEdit>(EMPTY_LOCALE);
+  const [tr, setTr] = useState<LocaleEdit>(EMPTY_LOCALE);
   const [seoText, setSeoText] = useState('');
   const [error, setError] = useState('');
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
@@ -23,7 +42,7 @@ export default function AdminPagesPage() {
   const loadVersions = async (pageId: string) => {
     if (!token) return;
     setVersions(
-      await api.adminListPageVersions(token, pageId).catch(() => []),
+        await api.adminListPageVersions(token, pageId).catch(() => []),
     );
   };
 
@@ -32,12 +51,13 @@ export default function AdminPagesPage() {
     setRestoring(versionId);
     try {
       const updated = await api.adminRestorePageVersion(
-        token,
-        editing.id,
-        versionId,
+          token,
+          editing.id,
+          versionId,
       );
       setEditing(updated);
-      setJsonText(JSON.stringify(updated.translations, null, 2));
+      setEn(toLocaleEdit(updated.translations.en));
+      setTr(toLocaleEdit(updated.translations.tr));
       setSeoText(JSON.stringify(updated.seo, null, 2));
       await load();
       await loadVersions(editing.id);
@@ -60,7 +80,8 @@ export default function AdminPagesPage() {
 
   useEffect(() => {
     if (editing) {
-      setJsonText(JSON.stringify(editing.translations, null, 2));
+      setEn(toLocaleEdit(editing.translations.en));
+      setTr(toLocaleEdit(editing.translations.tr));
       setSeoText(JSON.stringify(editing.seo, null, 2));
       setError('');
     }
@@ -74,16 +95,35 @@ export default function AdminPagesPage() {
     if (editing?.id === p.id) setEditing({ ...editing, status: next });
   };
 
+  const buildTranslations = (): Page['translations'] => {
+    const out: Page['translations'] = {};
+    const enHasContent = en.title || en.description || en.blocks.length > 0;
+    const trHasContent = tr.title || tr.description || tr.blocks.length > 0;
+    if (enHasContent) {
+      out.en = { title: en.title, description: en.description, blocks: en.blocks };
+    }
+    if (trHasContent) {
+      out.tr = { title: tr.title, description: tr.description, blocks: tr.blocks };
+    }
+    return out;
+  };
+
   const save = async () => {
     if (!editing || !token) return;
+    let seo: Page['seo'];
     try {
-      const translations = JSON.parse(jsonText);
-      const seo = JSON.parse(seoText);
-      setError('');
-      setSaveState('saving');
+      seo = JSON.parse(seoText) as Page['seo'];
+    } catch {
+      setError('SEO JSON is invalid — please fix syntax before saving.');
+      setSaveState('idle');
+      return;
+    }
+    setError('');
+    setSaveState('saving');
+    try {
       await api.adminUpdatePage(token, editing.id, {
         slug: editing.slug,
-        translations,
+        translations: buildTranslations(),
         seo,
         status: editing.status,
         scheduledAt: editing.scheduledAt,
@@ -92,7 +132,7 @@ export default function AdminPagesPage() {
       await load();
       setTimeout(() => setSaveState('idle'), 1500);
     } catch (e) {
-      setError('Invalid JSON. Please check syntax before saving.');
+      setError((e as Error).message || 'Save failed.');
       setSaveState('idle');
     }
   };
@@ -280,54 +320,111 @@ export default function AdminPagesPage() {
                             </span>
                           </div>
                           {versions.length === 0 ? (
-                            <p className="text-xs text-ink-500">
-                              No previous versions yet. Each save creates a
-                              snapshot.
-                            </p>
+                              <p className="text-xs text-ink-500">
+                                No previous versions yet. Each save creates a
+                                snapshot.
+                              </p>
                           ) : (
-                            <ul className="max-h-44 space-y-1.5 overflow-y-auto">
-                              {versions.map((v) => (
-                                <li
-                                  key={v.id}
-                                  className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-xs"
-                                >
+                              <ul className="max-h-44 space-y-1.5 overflow-y-auto">
+                                {versions.map((v) => (
+                                    <li
+                                        key={v.id}
+                                        className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-xs"
+                                    >
                                   <span className="text-ink-200">
                                     v{v.version}
                                     <span className="ml-2 text-ink-500">
                                       {new Date(
-                                        v.createdAt,
+                                          v.createdAt,
                                       ).toLocaleString()}{' '}
                                       · {v.editedBy}
                                     </span>
                                   </span>
-                                  <button
-                                    onClick={() => restoreVersion(v.id)}
-                                    disabled={restoring === v.id}
-                                    className="inline-flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 font-medium text-brand-300 transition-colors hover:border-brand-500/40 hover:bg-brand-500/[0.08] disabled:opacity-50"
-                                  >
-                                    <RotateCcw className="size-3" />
-                                    {restoring === v.id
-                                      ? 'Restoring…'
-                                      : 'Restore'}
-                                  </button>
-                                </li>
-                              ))}
-                            </ul>
+                                      <button
+                                          onClick={() => restoreVersion(v.id)}
+                                          disabled={restoring === v.id}
+                                          className="inline-flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 font-medium text-brand-300 transition-colors hover:border-brand-500/40 hover:bg-brand-500/[0.08] disabled:opacity-50"
+                                      >
+                                        <RotateCcw className="size-3" />
+                                        {restoring === v.id
+                                            ? 'Restoring…'
+                                            : 'Restore'}
+                                      </button>
+                                    </li>
+                                ))}
+                              </ul>
                           )}
                         </div>
 
-                        <div>
-                          <label className="block text-xs font-medium uppercase tracking-wider text-ink-400">
-                            Translations (JSON) — keys: <code className="text-brand-300">en</code>,{' '}
-                            <code className="text-brand-300">tr</code>. Each with{' '}
-                            <code className="text-brand-300">{`{ title, description, blocks[] }`}</code>
-                          </label>
-                          <textarea
-                              rows={20}
-                              value={jsonText}
-                              onChange={(e) => setJsonText(e.target.value)}
-                              spellCheck={false}
-                              className="mt-2 w-full rounded-xl border border-white/10 bg-ink-950/60 px-4 py-3 font-mono text-xs leading-relaxed text-white transition-colors focus:border-brand-500/50 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                        <div className="space-y-4">
+                          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
+                            <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-brand-300">
+                              English
+                            </h3>
+                            <div className="space-y-3">
+                              <div>
+                                <label className="block text-[11px] font-medium uppercase tracking-wider text-ink-400">
+                                  Page title
+                                </label>
+                                <input
+                                    value={en.title}
+                                    onChange={(e) => setEn({ ...en, title: e.target.value })}
+                                    className="mt-1.5 h-10 w-full rounded-lg border border-white/10 bg-ink-950/60 px-3 text-sm text-white transition-colors focus:border-brand-500/50 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-[11px] font-medium uppercase tracking-wider text-ink-400">
+                                  Description
+                                </label>
+                                <textarea
+                                    rows={2}
+                                    value={en.description}
+                                    onChange={(e) => setEn({ ...en, description: e.target.value })}
+                                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-ink-950/60 px-3 py-2 text-sm text-white transition-colors focus:border-brand-500/50 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                                />
+                              </div>
+                            </div>
+                          </div>
+                          <PageBlockEditor
+                              blocks={en.blocks}
+                              onChange={(blocks) => setEn({ ...en, blocks })}
+                              localeLabel="EN"
+                          />
+                        </div>
+
+                        <div className="space-y-4">
+                          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
+                            <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-brand-300">
+                              Türkçe
+                            </h3>
+                            <div className="space-y-3">
+                              <div>
+                                <label className="block text-[11px] font-medium uppercase tracking-wider text-ink-400">
+                                  Sayfa başlığı
+                                </label>
+                                <input
+                                    value={tr.title}
+                                    onChange={(e) => setTr({ ...tr, title: e.target.value })}
+                                    className="mt-1.5 h-10 w-full rounded-lg border border-white/10 bg-ink-950/60 px-3 text-sm text-white transition-colors focus:border-brand-500/50 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-[11px] font-medium uppercase tracking-wider text-ink-400">
+                                  Açıklama
+                                </label>
+                                <textarea
+                                    rows={2}
+                                    value={tr.description}
+                                    onChange={(e) => setTr({ ...tr, description: e.target.value })}
+                                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-ink-950/60 px-3 py-2 text-sm text-white transition-colors focus:border-brand-500/50 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                                />
+                              </div>
+                            </div>
+                          </div>
+                          <PageBlockEditor
+                              blocks={tr.blocks}
+                              onChange={(blocks) => setTr({ ...tr, blocks })}
+                              localeLabel="TR"
                           />
                         </div>
 
@@ -351,19 +448,6 @@ export default function AdminPagesPage() {
                               <span>{error}</span>
                             </div>
                         )}
-
-                        <details className="rounded-xl border border-white/10 bg-white/[0.02] p-4 text-xs text-ink-300">
-                          <summary className="cursor-pointer font-semibold text-white">
-                            Block schema reference
-                          </summary>
-                          <pre className="mt-3 overflow-x-auto whitespace-pre-wrap text-[11px] leading-relaxed text-ink-400">{`Supported block types:
-- { type: "hero", eyebrow?, title, subtitle?, cta?: { label, href } }
-- { type: "features", title, items: [{ title, description }] }
-- { type: "stats", title?, items: [{ label, value }] }
-- { type: "faq", title, items: [{ question, answer }] }
-- { type: "cta", title, description?, cta: { label, href } }
-- { type: "richText", html }`}</pre>
-                        </details>
                       </div>
                     </div>
                 )}

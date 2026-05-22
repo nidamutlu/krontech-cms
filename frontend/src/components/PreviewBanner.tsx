@@ -2,10 +2,6 @@ import Link from 'next/link';
 import { Eye } from 'lucide-react';
 import type { Locale } from '../i18n';
 
-/**
- * Visible indicator that the current render is an unpublished draft
- * (assignment: "Preview link"). Rendered only when ?preview=true is present.
- */
 export function PreviewBanner({
   locale,
   slug,
