@@ -1,107 +1,102 @@
-# Krontech CMS – Modern Corporate Website Platform
+# Krontech.com — Headless CMS
 
-A production-grade, full-stack CMS-driven corporate website inspired by [krontech.com](https://krontech.com). Built as a modern, premium reimagining of the original site with a fully managed backend, multilingual support, SEO/GEO optimization, JWT-secured admin panel, and a polished enterprise-SaaS frontend.
+A content-managed, multilingual, SEO-ready rebuild of the krontech.com corporate
+website. Includes a headless CMS, a public site, an admin panel, and a
+containerized environment that boots with a single command.
 
-## Stack
+## Tech Stack
 
-| Layer        | Tech                                                          |
-|--------------|---------------------------------------------------------------|
-| Frontend     | Next.js 14 (App Router) + TypeScript + TailwindCSS + Framer Motion |
-| Backend      | NestJS 10 + TypeScript + TypeORM + Passport JWT + Swagger     |
-| Database     | PostgreSQL 16                                                 |
-| Cache        | Redis 7                                                       |
-| Container    | Docker + Docker Compose                                       |
-| Tests        | Jest (unit + e2e/integration)                                 |
+- **Frontend:** Next.js 14 (App Router), TypeScript, Tailwind CSS
+- **Backend:** NestJS, TypeScript
+- **Database:** PostgreSQL 16 · **Cache:** Redis 7
+- **Auth:** JWT + bcrypt
+- **Testing:** Jest + Supertest
+- **Infra:** Docker + Docker Compose
 
-### Why NestJS over Spring Boot?
+## Quick Start
 
-A Node/TS backend keeps the entire stack in one language with **shared DTO shapes** between Next.js and the API, faster cold-start in dev, and out-of-the-box Passport JWT, class-validator, TypeORM, and Swagger modules — ideal for a CMS where the API surface evolves quickly.
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+| Service       | URL                            |
+|---------------|--------------------------------|
+| Public site   | http://localhost:3000          |
+| Admin panel   | http://localhost:3000/admin    |
+| REST API      | http://localhost:4000/api      |
+| API docs      | http://localhost:4000/api/docs |
+
+The database is seeded automatically on first boot.
+
+Default accounts (configurable via `.env`):
+
+```
+admin@krontech.local  / Admin123!     (admin)
+editor@krontech.local / Editor123!    (editor)
+```
+
+## Architecture
+
+```
+Browser → Next.js (SSR/ISR, :3000) → NestJS API (:4000) → PostgreSQL + Redis
+```
+
+The backend is split into feature modules (`auth`, `pages`, `products`,
+`posts`, `media`, `forms`, `redirects`, `audit`). Frontend and backend are
+separate, stateless containers and can be scaled independently.
+
+## Content Model
+
+Content is stored as relational entities in PostgreSQL. Multilingual fields use
+JSONB keyed by locale (`{ en: {...}, tr: {...} }`).
+
+Key entities: **Page**, **Product**, **Post**, **Media**, **FormSubmission**,
+**Redirect**, **User**, **AuditLog**, **PageVersion**.
+
+Pages, products and posts carry their content as typed **content blocks**
+(`hero`, `features`, `stats`, `faq`, `cta`, `richText`) — editors compose pages
+by adding and reordering blocks instead of editing raw HTML.
 
 ## Features
 
-- 🎨 **Premium modern frontend** — hero animations, product cards, blog cards, micro-interactions
-- 🌍 **Multilingual** — `/en` and `/tr` routing with content translations
-- 🔐 **JWT auth** with `admin` / `editor` roles
-- 📝 **CMS** — pages, products, blog posts, media, form submissions
-- 🧩 **Structured content blocks** — GEO-friendly (hero / features / FAQ / richText / cta / stats)
-- 🚀 **SEO** — dynamic sitemap.xml, robots.txt, OpenGraph, hreflang, JSON-LD structured data
-- ⚡ **Caching** — Redis-backed application cache layer with publish-time invalidation
-- 📤 **Forms** — contact / demo request with validation, admin listing
-- 📚 **Swagger docs** at `/api/docs`
-- ✅ **Tests** — unit (Jest) + integration/e2e (Supertest)
+- **Multilingual** — `/en` and `/tr` routing with hreflang
+- **SEO** — meta tags, canonical URLs, Open Graph, dynamic sitemap, robots.txt
+- **GEO** — schema.org JSON-LD, semantic HTML, FAQ structured data
+- **Publishing** — draft/publish, scheduled publishing, preview links, page
+  versioning, audit log
+- **Caching** — three layers (CDN → Next.js ISR → Redis), pattern-based
+  invalidation on publish
+- **Admin panel** — manage pages, products, posts, media, forms and redirects
+- **URL migration** — editable redirect table (301/302) to preserve old URLs
 
-## Getting Started
-
-### Prerequisites
-
-- Docker 24+ and Docker Compose v2
-- (Nothing else required — everything runs in containers)
-
-### Run
+## Testing
 
 ```bash
-git clone <this-repo>
-cd krontech-cms
-cp .env.example .env
-docker compose up --build
+cd backend
+npm test          # unit tests (Jest)
+npm run test:e2e  # integration tests (Supertest)
 ```
 
-That's it. Wait ~60–90 seconds for the first build. Then open:
+## Technical Decisions
 
-| URL                                      | What                       |
-|------------------------------------------|----------------------------|
-| http://localhost:3000                    | Public website (English)   |
-| http://localhost:3000/tr                 | Public website (Turkish)   |
-| http://localhost:3000/admin/login        | Admin panel login          |
-| http://localhost:4000/api/docs           | Swagger API docs           |
-| http://localhost:4000/health             | Health check               |
+- **NestJS** — modular structure keeps a multi-feature CMS backend organized.
+- **REST over GraphQL** — predictable access patterns; trivially cacheable.
+- **JSONB translations** — keeps multilingual content in one row.
+- **ISR** — pre-rendered pages that still reflect content updates.
 
-### Default credentials
+## Environment Variables
 
-(seeded automatically on first boot)
+Copy `.env.example` to `.env`. Key variables: `POSTGRES_*`,
+`DATABASE_SYNCHRONIZE` (set `false` in production), `JWT_SECRET`,
+`ADMIN_*` / `EDITOR_*`, `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_URL`.
 
-- **Admin:** `admin@krontech.local` / `Admin123!`
-- **Editor:** `editor@krontech.local` / `Editor123!`
-
-The seed also creates 5 sample products (Kron PAM, AAA, Telemetry Pipeline, etc.), 3 blog posts, and a home page block layout.
-
-## Project Layout
+## Project Structure
 
 ```
 krontech-cms/
+├── backend/      NestJS API (feature modules)
+├── frontend/     Next.js app (public site + admin)
 ├── docker-compose.yml
-├── .env.example
-├── backend/        NestJS API
-└── frontend/       Next.js App Router
+└── .env.example
 ```
-
-## Running Tests
-
-```bash
-# Backend unit tests
-docker compose exec backend npm test
-
-# Backend e2e/integration tests
-docker compose exec backend npm run test:e2e
-```
-
-## Architecture Notes
-
-- **Cache strategy:** Public read endpoints (`GET /products`, `GET /posts`, `GET /pages/:slug`) are wrapped by a Redis cache service with 5-minute TTL. On any `POST/PATCH/DELETE` from the admin, the affected cache namespace is invalidated.
-- **Multilingual model:** Each content entity carries `translations: { en: {...}, tr: {...} }` JSONB columns — flexible, schema-free per-language fields without N+1 joins.
-- **Content blocks:** Pages are composed of an ordered array of typed blocks (hero, features, stats, faq, cta, richText). The frontend's `BlockRenderer` renders each by type, so the marketing team can rearrange pages from the admin without touching code.
-- **Draft / Publish:** Every CMS entity has a `status` field (`draft` / `published`). Public routes only fetch `published`. Preview tokens (?preview=) bypass this for editors.
-- **SEO/GEO:** Every entity has `seo` JSONB (title, description, canonical, ogImage, structuredData). The frontend emits JSON-LD on detail pages and FAQ blocks render as `FAQPage` schema for LLM consumption.
-
-## Production Deployment
-
-The `Dockerfile`s are multi-stage and produce slim production images. For real production:
-
-1. Use a managed Postgres + Redis (RDS / ElastiCache / Upstash)
-2. Put the frontend behind a CDN (CloudFront / Cloudflare) — `next.config.mjs` is already configured for `output: standalone`
-3. Set strong `JWT_SECRET` and unique admin credentials
-4. Configure S3-compatible storage for `/uploads` (current MVP stores media metadata in DB; the upload handler is wired for S3 swap)
-
-## License
-
-MIT
