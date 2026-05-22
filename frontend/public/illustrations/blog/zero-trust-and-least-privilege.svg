@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="b2Bg" cx="50%" cy="48%" r="78%">
+      <stop offset="0%" stop-color="#f0f6ff"/>
+      <stop offset="50%" stop-color="#cde0f5"/>
+      <stop offset="100%" stop-color="#7ba6dd"/>
+    </radialGradient>
+    <radialGradient id="b2Highlight" cx="22%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b2Bloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.80"/>
+      <stop offset="40%" stop-color="#aacff8" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#7ba6dd" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="b2Glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b1"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="b2GlowStrong" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b1"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="b2Grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(46,99,171,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#b2Bg)"/>
+  <rect width="800" height="450" fill="url(#b2Grid)"/>
+  <rect width="800" height="450" fill="url(#b2Highlight)"/>
+  <circle cx="400" cy="225" r="220" fill="url(#b2Bloom)"/>
+
+  <g opacity="0.45" filter="url(#b2Glow)" stroke="#2e63ab" stroke-width="1.25" fill="none">
+    <line x1="280" y1="150" x2="400" y2="225"/>
+    <line x1="520" y1="150" x2="400" y2="225"/>
+    <line x1="280" y1="300" x2="400" y2="225"/>
+    <line x1="520" y1="300" x2="400" y2="225"/>
+    <line x1="200" y1="225" x2="400" y2="225"/>
+    <line x1="600" y1="225" x2="400" y2="225" stroke-width="1.75"/>
+  </g>
+
+  <!-- Denied nodes -->
+  
+  <g transform="translate(280,150)" filter="url(#b2Glow)">
+    <circle r="24" fill="rgba(255,255,255,0.75)" stroke="#1a3460" stroke-width="2"/>
+    <text y="7" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#1a3460" opacity="0.65">×</text>
+  </g>
+  <g transform="translate(520,150)" filter="url(#b2Glow)">
+    <circle r="24" fill="rgba(255,255,255,0.75)" stroke="#1a3460" stroke-width="2"/>
+    <text y="7" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#1a3460" opacity="0.65">×</text>
+  </g>
+  <g transform="translate(200,225)" filter="url(#b2Glow)">
+    <circle r="24" fill="rgba(255,255,255,0.75)" stroke="#1a3460" stroke-width="2"/>
+    <text y="7" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#1a3460" opacity="0.65">×</text>
+  </g>
+  <g transform="translate(280,300)" filter="url(#b2Glow)">
+    <circle r="24" fill="rgba(255,255,255,0.75)" stroke="#1a3460" stroke-width="2"/>
+    <text y="7" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#1a3460" opacity="0.65">×</text>
+  </g>
+  <g transform="translate(520,300)" filter="url(#b2Glow)">
+    <circle r="24" fill="rgba(255,255,255,0.75)" stroke="#1a3460" stroke-width="2"/>
+    <text y="7" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#1a3460" opacity="0.65">×</text>
+  </g>
+
+  <!-- Verified node -->
+  <g transform="translate(600,225)">
+    <circle r="42" fill="rgba(170,207,248,0.55)" filter="url(#b2GlowStrong)"/>
+    <circle r="24" fill="rgba(255,255,255,0.95)" stroke="#1a3460" stroke-width="2.75"/>
+    <path d="M -10,0 L -2,7 L 12,-7" stroke="#1a3460" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Center authority -->
+  <g transform="translate(400,225)" filter="url(#b2Glow)">
+    <circle r="58" fill="rgba(170,207,248,0.50)" filter="url(#b2GlowStrong)"/>
+    <circle r="48" fill="#1a3460" stroke="#1a3460" stroke-width="3"/>
+    <text y="-3" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="white" letter-spacing="0.5">ZERO</text>
+    <text y="16" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="white" letter-spacing="0.5">TRUST</text>
+  </g>
+
+  <circle cx="110" cy="100" r="2" fill="#2e63ab" opacity="0.5"/>
+  <circle cx="680" cy="380" r="2.2" fill="#2e63ab" opacity="0.5"/>
+
+  <g transform="translate(720,40)">
+    <rect x="-60" y="-16" width="60" height="28" rx="4" fill="rgba(255,255,255,0.85)" stroke="rgba(46,99,171,0.40)" stroke-width="1"/>
+    <text x="-30" y="3" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#1a3460" letter-spacing="1.5">BLG-02</text>
+  </g>
+  <g transform="translate(40,420)">
+    <rect x="0" y="-12" width="6" height="14" fill="#2e63ab"/>
+    <text x="14" y="0" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1a3460">Kron</text>
+  </g>
+</svg>

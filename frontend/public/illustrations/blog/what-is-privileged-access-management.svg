@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="b1Bg" cx="50%" cy="48%" r="78%">
+      <stop offset="0%" stop-color="#f0f6ff"/>
+      <stop offset="50%" stop-color="#cde0f5"/>
+      <stop offset="100%" stop-color="#7ba6dd"/>
+    </radialGradient>
+    <radialGradient id="b1Highlight" cx="22%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b1Bloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.80"/>
+      <stop offset="40%" stop-color="#aacff8" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#7ba6dd" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="b1Glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b1"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="b1GlowStrong" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b1"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="b1Grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(46,99,171,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#b1Bg)"/>
+  <rect width="800" height="450" fill="url(#b1Grid)"/>
+  <rect width="800" height="450" fill="url(#b1Highlight)"/>
+  <circle cx="400" cy="225" r="240" fill="url(#b1Bloom)"/>
+
+  <g transform="translate(400,225)">
+    <path d="M 0,-135 L 115,-93 L 115,32 Q 115,103 0,145 Q -115,103 -115,32 L -115,-93 Z" fill="none" stroke="#2e63ab" stroke-width="1.5" opacity="0.55"/>
+    <path d="M 0,-105 L 90,-72 L 90,22 Q 90,80 0,115 Q -90,80 -90,22 L -90,-72 Z" fill="none" stroke="#1a3460" stroke-width="2" opacity="0.75" filter="url(#b1Glow)"/>
+    <path d="M 0,-72 L 62,-52 L 62,12 Q 62,52 0,82 Q -62,52 -62,12 L -62,-52 Z" fill="rgba(255,255,255,0.92)" stroke="#1a3460" stroke-width="2.75" filter="url(#b1Glow)"/>
+    <g filter="url(#b1GlowStrong)" stroke="#1a3460" fill="#1a3460">
+      <circle cy="-12" r="13" fill="none" stroke-width="3.5"/>
+      <rect x="-2.5" y="0" width="5" height="34"/>
+      <rect x="-2.5" y="22" width="10" height="4.5"/>
+      <rect x="-2.5" y="30" width="7" height="4.5"/>
+    </g>
+  </g>
+
+  <circle cx="130" cy="120" r="2.2" fill="#2e63ab" opacity="0.55"/>
+  <circle cx="670" cy="100" r="1.8" fill="#2e63ab" opacity="0.45"/>
+  <circle cx="160" cy="360" r="1.6" fill="#2e63ab" opacity="0.4"/>
+  <circle cx="640" cy="370" r="2.4" fill="#2e63ab" opacity="0.55"/>
+
+  <g transform="translate(720,40)">
+    <rect x="-60" y="-16" width="60" height="28" rx="4" fill="rgba(255,255,255,0.85)" stroke="rgba(46,99,171,0.40)" stroke-width="1"/>
+    <text x="-30" y="3" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#1a3460" letter-spacing="1.5">BLG-01</text>
+  </g>
+  <g transform="translate(40,420)">
+    <rect x="0" y="-12" width="6" height="14" fill="#2e63ab"/>
+    <text x="14" y="0" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1a3460">Kron</text>
+  </g>
+</svg>

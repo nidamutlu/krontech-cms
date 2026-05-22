@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="aaaBg" cx="50%" cy="48%" r="78%">
+      <stop offset="0%" stop-color="#f0f6ff"/>
+      <stop offset="50%" stop-color="#cde0f5"/>
+      <stop offset="100%" stop-color="#7ba6dd"/>
+    </radialGradient>
+    <radialGradient id="aaaHighlight" cx="22%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aaaBloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.80"/>
+      <stop offset="40%" stop-color="#aacff8" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#7ba6dd" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="aaaGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b1"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="aaaGlowStrong" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b1"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="aaaGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(46,99,171,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#aaaBg)"/>
+  <rect width="800" height="450" fill="url(#aaaGrid)"/>
+  <rect width="800" height="450" fill="url(#aaaHighlight)"/>
+  <circle cx="400" cy="225" r="230" fill="url(#aaaBloom)"/>
+
+  <g filter="url(#aaaGlow)" stroke="#2e63ab" stroke-width="2" fill="none" opacity="0.65">
+    <line x1="280" y1="225" x2="400" y2="155" stroke-dasharray="4 4"/>
+    <line x1="400" y1="155" x2="520" y2="225" stroke-dasharray="4 4"/>
+    <line x1="280" y1="225" x2="520" y2="225" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Node 1: AUTH -->
+  <g transform="translate(280,225)" filter="url(#aaaGlow)">
+    <circle r="62" fill="rgba(255,255,255,0.75)" stroke="#1a3460" stroke-width="2.5"/>
+    <circle r="62" fill="none" stroke="#4b89d4" stroke-width="8" opacity="0.35"/>
+    <text y="8" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#1a3460">A</text>
+    <text y="83" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#1a3460" letter-spacing="1.8">AUTH</text>
+  </g>
+
+  <!-- Node 2: AUTHZ (center, larger glow) -->
+  <g transform="translate(400,155)">
+    <circle r="84" fill="rgba(170,207,248,0.45)" filter="url(#aaaGlowStrong)"/>
+    <g filter="url(#aaaGlow)">
+      <circle r="62" fill="rgba(255,255,255,0.92)" stroke="#1a3460" stroke-width="3"/>
+      <circle r="62" fill="none" stroke="#4b89d4" stroke-width="8" opacity="0.45"/>
+      <text y="8" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#1a3460">A</text>
+      <text y="83" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#1a3460" letter-spacing="1.8">AUTHZ</text>
+    </g>
+  </g>
+
+  <!-- Node 3: ACCT -->
+  <g transform="translate(520,225)" filter="url(#aaaGlow)">
+    <circle r="62" fill="rgba(255,255,255,0.75)" stroke="#1a3460" stroke-width="2.5"/>
+    <circle r="62" fill="none" stroke="#4b89d4" stroke-width="8" opacity="0.35"/>
+    <text y="8" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#1a3460">A</text>
+    <text y="83" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#1a3460" letter-spacing="1.8">ACCT</text>
+  </g>
+
+  <circle cx="120" cy="110" r="2" fill="#2e63ab" opacity="0.55"/>
+  <circle cx="680" cy="380" r="2.5" fill="#2e63ab" opacity="0.55"/>
+  <circle cx="150" cy="350" r="1.6" fill="#2e63ab" opacity="0.4"/>
+  <circle cx="700" cy="100" r="1.8" fill="#2e63ab" opacity="0.45"/>
+
+  <g transform="translate(720,40)">
+    <rect x="-60" y="-16" width="60" height="28" rx="4" fill="rgba(255,255,255,0.85)" stroke="rgba(46,99,171,0.40)" stroke-width="1"/>
+    <text x="-30" y="3" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#1a3460" letter-spacing="1.5">AAA-02</text>
+  </g>
+  <g transform="translate(40,420)">
+    <rect x="0" y="-12" width="6" height="14" fill="#2e63ab"/>
+    <text x="14" y="0" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1a3460">Kron</text>
+  </g>
+</svg>
